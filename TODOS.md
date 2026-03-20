@@ -9,6 +9,20 @@
 - [x] 添加简单重试机制
 - [x] 提取错误消息为常量
 
+### Topic Hub 重构
+- [x] 创建 core/ 核心框架目录
+- [x] 实现 HotTopic 和 FetchResult 数据模型
+- [x] 实现 PlaywrightContext 浏览器上下文管理
+- [x] 实现 AuthManager 认证管理
+- [x] 实现 StorageManager 存储管理（JSON/CSV/SQLite）
+- [x] 实现 BaseSpider 抽象基类
+- [x] 实现 WeiboSpider 微博爬虫
+- [x] 实现 XiaohongshuSpider 小红书爬虫
+- [x] 实现平台自动发现机制
+- [x] 实现 topic_hub.py 主入口
+- [x] 新增 25+ 单元测试
+- [x] 更新 README.md 文档
+
 ### 测试
 - [x] 创建 tests/ 目录结构
 - [x] 添加 pytest 配置 (pytest.ini)

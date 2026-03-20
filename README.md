@@ -1,14 +1,15 @@
-# 微博热搜抓取工具
+# Topic Hub - 多平台热搜聚合器
 
-使用 Playwright 自动化浏览器抓取微博实时热搜榜单的 Python 工具。
+使用 Playwright 自动化浏览器抓取多个平台（微博、小红书等）热搜话题的 Python 工具。
 
 ## 功能特点
 
-- 抓取微博实时热搜话题（排名、标题、热度值、链接）
-- 支持导出为 JSON 或 CSV 格式
-- 支持命令行参数控制显示数量
-- 支持无头模式和可视化模式
-- 内置错误处理和重试机制
+- **多平台支持**: 微博、小红书（可扩展更多平台）
+- **统一数据模型**: 所有平台数据格式统一，支持扩展字段
+- **多种输出方式**: 控制台、JSON、CSV、SQLite 数据库
+- **插件化架构**: 新增平台只需添加一个文件
+- **自动登录管理**: 支持 Cookie 持久化和自动重新登录
+- **并发抓取**: 同时抓取多个平台提高效率
 
 ## 安装依赖
 
@@ -25,42 +26,65 @@ python3 -m playwright install chromium
 ### 基本用法
 
 ```bash
-# 直接显示热搜榜单
-python weibo_hot_spider.py
+# 列出所有可用平台
+python topic_hub.py --list
+
+# 抓取微博热搜
+python topic_hub.py weibo
+
+# 抓取小红书热搜（需登录）
+python topic_hub.py xiaohongshu
+
+# 同时抓取多个平台
+python topic_hub.py weibo xiaohongshu
 
 # 只显示前10条
-python weibo_hot_spider.py -n 10
+python topic_hub.py weibo -n 10
 
 # 保存为 JSON 文件
-python weibo_hot_spider.py -o hot_topics.json
+python topic_hub.py weibo -o hot_topics.json
 
 # 保存为 CSV 文件
-python weibo_hot_spider.py -o hot_topics.csv
+python topic_hub.py weibo -o hot_topics.csv
+
+# 保存到 SQLite 数据库
+python topic_hub.py weibo --db
 
 # 显示浏览器窗口（调试用）
-python weibo_hot_spider.py --visible
+python topic_hub.py weibo --visible
+
+# 强制重新登录（用于需要登录的平台）
+python topic_hub.py xiaohongshu --relogin
 ```
 
 ### 命令行参数
 
 | 参数 | 说明 | 示例 |
 |------|------|------|
-| `-n, --number` | 显示前N条热搜 | `-n 20` |
+| `platforms` | 要抓取的平台（可多个） | `weibo`, `xiaohongshu` |
+| `-n, --number` | 限制显示数量 | `-n 20` |
 | `-o, --output` | 输出文件路径 | `-o data.json` |
+| `--db` | 保存到 SQLite 数据库 | `--db` |
+| `--list` | 列出所有可用平台 | `--list` |
 | `--visible` | 显示浏览器窗口 | `--visible` |
+| `--relogin` | 强制重新登录 | `--relogin` |
 
 ### 作为模块导入使用
 
 ```python
 import asyncio
-from weibo_hot_spider import WeiboHotSpider
+from platforms.discovery import get_spider_class
 
 async def main():
-    spider = WeiboHotSpider()
-    topics = await spider.fetch_hot_topics()
+    # 获取微博爬虫类
+    WeiboSpider = get_spider_class("weibo")
+    spider = WeiboSpider()
+
+    # 抓取数据
+    topics = await spider.fetch()
 
     for topic in topics[:10]:
-        print(f"{topic['rank']}. {topic['title']} - {topic['hot_value']}")
+        print(f"{topic.rank}. {topic.title} - {topic.hot_value}")
 
 asyncio.run(main())
 ```
@@ -71,7 +95,7 @@ asyncio.run(main())
 
 ```
 ============================================================
-🔥 微博实时热搜榜 (2024-01-15 14:30:25)
+🔥 微博 (50 条话题)
 ============================================================
 🥇 话题一标题 - 123万热度
 🥈 话题二标题 - 98万热度
@@ -80,44 +104,93 @@ asyncio.run(main())
 5. 话题五标题 - 65万热度
 ...
 ============================================================
-共获取 50 条热搜话题
 ```
 
 ### JSON 输出格式
 
 ```json
 {
-  "fetch_time": "2024-01-15 14:30:25",
-  "source": "https://s.weibo.com/top/summary",
+  "fetch_time": "2026-03-21T14:30:25",
   "count": 50,
   "topics": [
     {
-      "rank": "1",
+      "id": "weibo_1",
+      "platform": "weibo",
+      "rank": 1,
       "title": "话题标题",
+      "hot_value": "123万热度",
       "url": "https://s.weibo.com/weibo?q=...",
-      "hot_value": "123万热度"
+      "category": null,
+      "created_at": "2026-03-21T14:30:25",
+      "extra": {}
     }
   ]
 }
 ```
 
-### CSV 输出格式
+## 项目结构
 
-```csv
-rank,title,hot_value,url
-1,话题标题,123万热度,https://s.weibo.com/weibo?q=...
 ```
+.
+├── topic_hub.py           # 主入口（新）
+├── weibo_hot_spider.py    # 原微博爬虫（兼容）
+├── core/                  # 核心框架
+│   ├── base.py           # BaseSpider 抽象基类
+│   ├── models.py         # HotTopic 数据模型
+│   ├── storage.py        # StorageManager 存储管理
+│   ├── auth.py           # AuthManager 认证管理
+│   └── context.py        # PlaywrightContext 浏览器上下文
+├── platforms/             # 平台实现
+│   ├── weibo.py          # 微博爬虫
+│   ├── xiaohongshu.py    # 小红书爬虫
+│   └── discovery.py      # 平台自动发现
+├── data/                  # 数据目录
+│   ├── topics.db         # SQLite 数据库
+│   └── cookies/          # Cookie 存储
+├── tests/                 # 测试目录
+├── requirements.txt       # 依赖列表
+├── README.md             # 使用说明
+└── TODOS.md              # 待办事项
+```
+
+## 添加新平台
+
+要添加新的平台支持，只需在 `platforms/` 目录下创建一个新文件：
+
+```python
+# platforms/douyin.py
+"""Douyin hot topics spider"""
+
+from typing import List, Dict, Any
+from playwright.async_api import Page
+from core.base import BaseSpider
+from core.models import HotTopic
+
+class DouyinSpider(BaseSpider):
+    name = "douyin"
+    display_name = "抖音"
+    requires_login = False
+    default_url = "https://www.douyin.com/..."
+
+    async def extract(self, page: Page) -> List[Dict[str, Any]]:
+        # 提取原始数据
+        pass
+
+    def parse(self, raw_items: List[Dict[str, Any]]) -> List[HotTopic]:
+        # 解析为 HotTopic
+        pass
+```
+
+新平台会自动被发现，无需修改核心代码。
 
 ## 注意事项
 
-1. **网络要求**：需要能够访问 https://s.weibo.com/top/summary
-2. **反爬机制**：微博可能有反爬虫机制，如遇到失败可稍后重试
+1. **网络要求**：需要能够访问目标平台网站
+2. **反爬机制**：平台可能有反爬虫机制，如遇到失败可稍后重试
 3. **频率限制**：建议每次调用间隔至少 30 秒
-4. **浏览器安装**：首次使用需要安装 Chromium 浏览器（约 100MB）
+4. **登录要求**：小红书等平台需要登录，首次使用会弹出浏览器窗口
 
 ## 测试
-
-项目包含完整的 pytest 测试套件：
 
 ```bash
 # 运行所有单元测试
@@ -127,54 +200,16 @@ python -m pytest tests/ -v
 python -m pytest tests/ -v -m "not integration"
 
 # 生成代码覆盖率报告
-python -m pytest tests/ -m "not integration" --cov=weibo_hot_spider
+python -m pytest tests/ -m "not integration" --cov=core --cov=platforms
 ```
 
-### 测试结构
+## 兼容性说明
 
-- `test_spider.py` - 单元测试（数据类、保存功能、打印功能）
-- `test_cli.py` - 命令行参数测试
-- `test_integration.py` - 集成测试（需要网络连接）
+- **新命令**: `python topic_hub.py weibo`
+- **旧命令**: `python weibo_hot_spider.py`（仍然兼容）
 
-## 错误排查
-
-### 提示 "未安装 Playwright"
-
-```bash
-pip install playwright
-python3 -m playwright install chromium
-```
-
-### 抓取失败/超时
-
-- 检查网络连接是否正常
-- 检查是否可以访问微博热搜页面
-- 尝试使用 `--visible` 参数查看浏览器行为
-- 稍后重试（可能被反爬机制限制）
-
-### 测试失败
-
-确保已安装所有依赖：
-```bash
-pip install -r requirements.txt
-pip install pytest pytest-asyncio pytest-cov
-```
-
-## 项目结构
-
-```
-.
-├── weibo_hot_spider.py    # 主程序
-├── requirements.txt       # 依赖列表
-├── README.md             # 使用说明
-├── pytest.ini            # pytest 配置文件
-├── TODOS.md              # 待办事项
-└── tests/                # 测试目录
-    ├── test_spider.py    # 单元测试
-    ├── test_cli.py       # 命令行测试
-    └── test_integration.py # 集成测试
-```
+建议迁移到新命令以获得更好的功能和扩展性。
 
 ## 免责声明
 
-本工具仅供学习研究使用，请勿用于商业用途或高频抓取。请遵守微博的相关使用条款和 robots.txt 规定。
+本工具仅供学习研究使用，请勿用于商业用途或高频抓取。请遵守各平台的相关使用条款和 robots.txt 规定。
