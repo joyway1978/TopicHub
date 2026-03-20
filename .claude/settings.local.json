@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(qa)",
+      "Bash(python -m pytest:*)",
+      "Bash(pip install:*)",
+      "Bash(python:*)",
+      "Bash(curl:*)",
+      "Skill(review)",
+      "Skill(document-release)",
+      "Bash(/Users/zhongwei9/Documents/Language/aigc/test_skill/test/core/__init__.py << 'EOF'\n\"\"\"Topic Hub Core Framework\"\"\"\n\nfrom .base import BaseSpider\nfrom .models import HotTopic\nfrom .storage import StorageManager\nfrom .auth import AuthManager\nfrom .context import PlaywrightContext\n\n__all__ = [\n    'BaseSpider',\n    'HotTopic',\n    'StorageManager',\n    'AuthManager',\n    'PlaywrightContext',\n]\nEOF)",
+      "Bash(/Users/zhongwei9/Documents/Language/aigc/test_skill/test/platforms/__init__.py << 'EOF'\n\"\"\"Platform implementations\"\"\"\nEOF)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git -C /Users/zhongwei9/Documents/Language/aigc/test_skill/test status)",
+      "Bash(git init:*)"
+    ]
+  }
+}
