@@ -4,7 +4,7 @@
 
 ## 功能特点
 
-- **多平台支持**: 微博、小红书（可扩展更多平台）
+- **多平台支持**: 微博、小红书、百度、B站、GitHub、Hacker News 等
 - **统一数据模型**: 所有平台数据格式统一，支持扩展字段
 - **多种输出方式**: 控制台、JSON、CSV、SQLite 数据库
 - **插件化架构**: 新增平台只需添加一个文件
@@ -132,8 +132,7 @@ asyncio.run(main())
 
 ```
 .
-├── topic_hub.py           # 主入口（新）
-├── weibo_hot_spider.py    # 原微博爬虫（兼容）
+├── topic_hub.py           # 主入口
 ├── core/                  # 核心框架
 │   ├── base.py           # BaseSpider 抽象基类
 │   ├── models.py         # HotTopic 数据模型
@@ -143,6 +142,10 @@ asyncio.run(main())
 ├── platforms/             # 平台实现
 │   ├── weibo.py          # 微博爬虫
 │   ├── xiaohongshu.py    # 小红书爬虫
+│   ├── baidu.py          # 百度热搜爬虫
+│   ├── bilibili.py       # B站热门爬虫
+│   ├── github.py         # GitHub Trending 爬虫
+│   ├── hackernews.py     # Hacker News 爬虫
 │   └── discovery.py      # 平台自动发现
 ├── data/                  # 数据目录
 │   ├── topics.db         # SQLite 数据库
@@ -202,13 +205,6 @@ python -m pytest tests/ -v -m "not integration"
 # 生成代码覆盖率报告
 python -m pytest tests/ -m "not integration" --cov=core --cov=platforms
 ```
-
-## 兼容性说明
-
-- **新命令**: `python topic_hub.py weibo`
-- **旧命令**: `python weibo_hot_spider.py`（仍然兼容）
-
-建议迁移到新命令以获得更好的功能和扩展性。
 
 ## 免责声明
 
