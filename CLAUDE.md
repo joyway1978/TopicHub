@@ -122,3 +122,43 @@ python topic_hub.py xiaohongshu --relogin     # Force re-login
    - All unit tests must pass: `python -m pytest tests/ -v -m "not integration"`
    - Integration tests should also pass where applicable
    - No code changes without corresponding test coverage
+
+## Communication Rules
+
+- **所有交互必须使用中文** —— 包括代码审查、计划审核、文档更新等所有对话
+- **代码注释使用英文** —— 保持技术一致性，便于国际协作
+- 变量名、函数名、类名使用英文（Python惯例）
+- Commit message 可以使用英文（保持git历史一致性）或中文
+
+## Development Workflow (Required)
+
+All feature development must follow this workflow:
+
+```
+1. Feature Planning
+   ↓ 编写设计文档/计划 (功能规格、技术方案)
+
+2. /plan-ceo-review
+   ↓ 战略/产品层面审核 (CEO视角：需求合理性、用户价值)
+
+3. /plan-eng-review
+   ↓ 架构/工程层面审核 (Eng视角：技术方案、扩展性、风险)
+
+4. Development
+   ↓ 编写代码 + 单元测试 + 集成测试
+
+5. /review
+   ↓ PR代码审查 (安全检查、代码质量、最佳实践)
+
+6. /ship
+   ↓ 创建PR、版本管理、自动发布流程
+
+7. /document-release
+   ↓ 发布前同步文档 (README、ARCHITECTURE、CLAUDE.md等)
+```
+
+**重要规则：**
+- 任何功能开发**之前**，必须先完成计划并经过 `/plan-ceo-review` 和 `/plan-eng-review` 审核
+- PR合并代码**之前**，必须使用 `/review` 进行代码审查
+- 代码发布**之前**，必须使用 `/document-release` 更新文档
+- 审核不通过时，根据反馈修改计划或代码，然后重新审核
