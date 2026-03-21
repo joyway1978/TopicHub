@@ -26,7 +26,7 @@ class TestBilibiliSpider:
                 "url": "https://www.bilibili.com/video/BV1xx411c7mD",
                 "play_count": "100万",
                 "up_name": "UP主1",
-                "like_count": "10万",
+                "danmaku_count": "10万",
                 "rank": 1
             },
             {
@@ -35,7 +35,7 @@ class TestBilibiliSpider:
                 "url": "https://www.bilibili.com/video/BV2yy411c7mE",
                 "play_count": "50万",
                 "up_name": "UP主2",
-                "like_count": "5万",
+                "danmaku_count": "5万",
                 "rank": 2
             },
         ]
