@@ -58,3 +58,4 @@ data/*.db
 *.log
 logs/
 .claude/
+.gstack/
