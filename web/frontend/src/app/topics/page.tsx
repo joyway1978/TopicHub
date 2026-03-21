@@ -48,7 +48,7 @@ export default function TopicsPage() {
         </p>
       </div>
       <TopicList
-        topics={topicsData?.topics || []}
+        topics={topicsData?.items || []}
         isLoading={topicsLoading}
         emptyMessage="暂无话题数据"
       />

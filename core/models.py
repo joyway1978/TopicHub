@@ -63,6 +63,14 @@ class Topic(Base):
     category: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     extra_data: Mapped[Dict[str, Any]] = mapped_column(JSON, default=dict)
     fetch_time: Mapped[datetime] = mapped_column(index=True)
+    created_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now().replace(microsecond=0),
+        index=True
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        default=lambda: datetime.now().replace(microsecond=0),
+        onupdate=lambda: datetime.now().replace(microsecond=0)
+    )
 
     # Relationship to platform
     platform: Mapped["Platform"] = relationship("Platform", back_populates="topics")

@@ -1,10 +1,10 @@
 """Topics API endpoints."""
 
 from typing import List, Optional
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
 
 from fastapi import APIRouter, Depends, Query, HTTPException
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import desc, func
 
 from core.models import Topic, Platform
@@ -19,6 +19,9 @@ router = APIRouter()
 async def get_topics(
     platform: Optional[str] = Query(None, description="Filter by platform name"),
     category: Optional[str] = Query(None, description="Filter by category"),
+    date: Optional[str] = Query(None, description="Filter by date (YYYY-MM-DD)"),
+    start_date: Optional[str] = Query(None, description="Start date for range filter (YYYY-MM-DD)"),
+    end_date: Optional[str] = Query(None, description="End date for range filter (YYYY-MM-DD)"),
     limit: int = Query(50, ge=1, le=100, description="Number of results to return"),
     offset: int = Query(0, ge=0, description="Number of results to skip"),
     db: Session = Depends(get_db),
@@ -41,15 +44,44 @@ async def get_topics(
         TopicListResponse with items and pagination info
     """
     # Build cache key
-    cache_key = f"topics:{platform}:{category}:{limit}:{offset}"
+    cache_key = f"topics:{platform}:{category}:{date}:{start_date}:{end_date}:{limit}:{offset}"
 
     # Try to get from cache
     cached = cache.get(cache_key)
     if cached:
         return TopicListResponse(**cached)
 
-    # Build query
-    query = db.query(Topic)
+    # Build query with platform joined
+    query = db.query(Topic).options(joinedload(Topic.platform))
+
+    # Apply date filters
+    if date:
+        # Filter by specific date
+        try:
+            filter_date = datetime.strptime(date, "%Y-%m-%d").date()
+            next_day = filter_date + timedelta(days=1)
+            query = query.filter(
+                Topic.created_at >= datetime.combine(filter_date, datetime.min.time()),
+                Topic.created_at < datetime.combine(next_day, datetime.min.time())
+            )
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid date format. Use YYYY-MM-DD")
+
+    if start_date:
+        try:
+            start = datetime.strptime(start_date, "%Y-%m-%d")
+            query = query.filter(Topic.created_at >= start)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid start_date format. Use YYYY-MM-DD")
+
+    if end_date:
+        try:
+            end = datetime.strptime(end_date, "%Y-%m-%d")
+            # Include the full end date
+            end = end.replace(hour=23, minute=59, second=59)
+            query = query.filter(Topic.created_at <= end)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid end_date format. Use YYYY-MM-DD")
 
     if platform:
         query = query.join(Platform).filter(Platform.name == platform)

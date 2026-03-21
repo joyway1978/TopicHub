@@ -8,6 +8,7 @@ const navItems = [
   { href: '/', label: '首页' },
   { href: '/platforms', label: '平台' },
   { href: '/topics', label: '话题' },
+  { href: '/dates', label: '历史' },
 ];
 
 /**

@@ -45,11 +45,11 @@ export default function PlatformsPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-bold">平台列表</h1>
         <p className="text-muted-foreground mt-2">
-          已接入 {data?.platforms?.length || 0} 个平台
+          已接入 {(data as any[] || []).length || 0} 个平台
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {data?.platforms?.map((platform) => (
+        {(data as any[] || []).map((platform) => (
           <PlatformCard
             key={platform.name}
             name={platform.name}

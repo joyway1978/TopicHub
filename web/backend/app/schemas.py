@@ -42,6 +42,7 @@ class TopicResponse(BaseModel):
 
     id: int
     platform_id: int
+    platform: str  # Platform name for display
     external_id: str
     title: str
     rank: int
@@ -50,13 +51,19 @@ class TopicResponse(BaseModel):
     category: Optional[str] = None
     extra_data: Dict[str, Any] = {}
     fetch_time: datetime
+    created_at: datetime
+    updated_at: datetime
 
     @classmethod
     def from_orm(cls, obj: Any) -> "TopicResponse":
         """Create response from ORM object."""
+        # Get platform name from the related Platform object if available
+        platform_name = obj.platform.name if hasattr(obj, 'platform') and obj.platform else str(obj.platform_id)
+
         return cls(
             id=obj.id,
             platform_id=obj.platform_id,
+            platform=platform_name,
             external_id=obj.external_id,
             title=obj.title,
             rank=obj.rank,
@@ -64,7 +71,9 @@ class TopicResponse(BaseModel):
             url=obj.url,
             category=obj.category,
             extra_data=obj.extra_data or {},
-            fetch_time=obj.fetch_time
+            fetch_time=obj.fetch_time,
+            created_at=obj.created_at,
+            updated_at=obj.updated_at
         )
 
 

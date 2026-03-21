@@ -30,7 +30,7 @@ export default function Home() {
           来自各大平台的实时热门话题
         </p>
       </div>
-      <TopicList topics={data?.topics || []} isLoading={isLoading} />
+      <TopicList topics={data?.items || []} isLoading={isLoading} />
     </div>
   );
 }
