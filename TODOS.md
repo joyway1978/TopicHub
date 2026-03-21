@@ -2,6 +2,19 @@
 
 ## 已完成 ✅
 
+### Web Service 实现 (v0.2.0)
+- [x] 实现 FileCache 文件缓存（带跨平台文件锁）
+- [x] 实现 SQLiteQueue 异步任务队列
+- [x] 实现 BrowserPool Playwright 浏览器连接池
+- [x] 迁移模型到 SQLAlchemy ORM（Topic, Platform）
+- [x] 重构 CLI 模块（Click 框架）
+- [x] 实现 FastAPI 后端（topics, platforms, stats API）
+- [x] 实现 APScheduler 定时任务调度
+- [x] 创建 Next.js 14 前端（React Query + Tailwind CSS）
+- [x] 添加 Docker 配置（docker-compose）
+- [x] 创建 start.sh 启动脚本
+- [x] 添加 Web 服务集成测试
+
 ### 代码改进
 - [x] 将 print 诊断信息重定向到 stderr
 - [x] 使用 dataclass 定义 HotTopic 类型
