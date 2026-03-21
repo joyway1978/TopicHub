@@ -180,15 +180,20 @@ class BaseSpider(ABC):
                     raise Exception(f"{self.display_name} 登录失败")
 
             # 创建页面并提取数据
+            print(f"[{self.display_name}] 正在打开页面提取数据...")
             page = await context.new_page()
             try:
+                print(f"[{self.display_name}] 访问 {self.default_url}...")
                 await page.goto(
                     self.default_url,
                     wait_until='domcontentloaded'
                 )
+                print(f"[{self.display_name}] 页面加载完成，开始提取...")
 
                 raw_data = await self.extract(page)
+                print(f"[{self.display_name}] 提取完成，解析数据...")
                 topics = self.parse(raw_data)
+                print(f"[{self.display_name}] 完成，共 {len(topics)} 条数据")
                 return topics
             finally:
                 await page.close()
