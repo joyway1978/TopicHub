@@ -153,6 +153,7 @@ class BaseSpider(ABC):
                 except:
                     # cookie已过期
                     await page.close()
+                    await self.auth.clear_cookies()  # 清除无效cookie
                     print(f"[{self.display_name}] 登录状态已过期，需要重新登录")
                     if self.headless:
                         raise Exception(

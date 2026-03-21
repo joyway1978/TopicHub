@@ -175,8 +175,19 @@ async def fetch_single_platform(platform_name: str, headless: bool = True, force
                 headless = False
                 spider = spider_class(headless=headless)
 
-        topics = await spider.fetch()
-        return (platform_name, topics, None)
+        try:
+            topics = await spider.fetch()
+            return (platform_name, topics, None)
+        except Exception as e:
+            error_msg = str(e)
+            # 检查是否是登录相关的错误
+            if ("需要登录" in error_msg or "登录状态已过期" in error_msg) and headless:
+                # 自动切换到浏览器模式重试
+                print(f"[{spider_class.display_name}] 登录凭证无效，自动切换到浏览器模式...")
+                spider = spider_class(headless=False)
+                topics = await spider.fetch()
+                return (platform_name, topics, None)
+            raise
 
     except Exception as e:
         return (platform_name, [], str(e))
