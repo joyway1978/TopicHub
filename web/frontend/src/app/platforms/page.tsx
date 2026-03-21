@@ -42,7 +42,7 @@ export default function PlatformsPage() {
     );
   }
 
-  const platforms = data || [];
+  const platforms = data?.platforms || [];
 
   return (
     <div>

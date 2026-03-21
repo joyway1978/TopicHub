@@ -1,0 +1,28 @@
+{
+  "value": {
+    "items": [
+      {
+        "id": 406,
+        "platform_id": 5,
+        "platform": "zhihu",
+        "external_id": "zhihu_zhihu_29",
+        "title": "如何评价《守望先锋》架构设计？问题背景请移步参考：《守望先锋》架构设计与网络同步 -- GDC2017 精品分享实录《守望先锋》中的网络脚本化的武器和技能系统 _Gad- 腾讯游戏开发者平台 unity 实现请参考项目：",
+        "rank": 30,
+        "hot_value": "72 万热度​分享",
+        "url": "https://www.zhihu.com/question/61169850",
+        "category": null,
+        "extra_data": {
+          "original_id": "zhihu_29"
+        },
+        "fetch_time": "2026-03-21T18:36:32.397966",
+        "created_at": "2026-03-21T18:36:32.397966",
+        "updated_at": "2026-03-21T18:36:32.397966"
+      }
+    ],
+    "total": 406,
+    "limit": 1,
+    "offset": 0
+  },
+  "expire_at": 1774090842.924076,
+  "created_at": 1774090542.924076
+}
