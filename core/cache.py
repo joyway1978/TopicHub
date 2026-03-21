@@ -4,12 +4,16 @@ This module provides a FileCache class that stores cache data in JSON files
 with TTL support and cross-platform file locking via filelock library.
 """
 
+import hashlib
 import json
+import logging
 import time
 from pathlib import Path
 from typing import Any, Optional
 
 from filelock import FileLock, Timeout
+
+logger = logging.getLogger(__name__)
 
 
 class FileCache:
@@ -36,15 +40,16 @@ class FileCache:
     def _sanitize_key(self, key: str) -> str:
         """Sanitize key for safe filename usage.
 
-        Replaces '/' and ':' with '_' to prevent path traversal.
+        Uses SHA256 hash to convert key to a safe filename, preventing
+        path traversal attacks regardless of key content.
 
         Args:
             key: Original cache key.
 
         Returns:
-            Sanitized key safe for use as filename.
+            Sanitized key safe for use as filename (32-char hex hash).
         """
-        return key.replace("/", "_").replace(":", "_")
+        return hashlib.sha256(key.encode('utf-8')).hexdigest()[:32]
 
     def _get_path(self, key: str) -> Path:
         """Get cache file path for key.
@@ -114,13 +119,16 @@ class FileCache:
             # Lock timeout, return None
             return None
 
-    def set(self, key: str, value: Any, ttl: int = 300) -> None:
+    def set(self, key: str, value: Any, ttl: int = 300) -> bool:
         """Set value in cache with TTL.
 
         Args:
             key: Cache key.
             value: Value to cache (must be JSON serializable).
             ttl: Time to live in seconds. Defaults to 300 (5 minutes).
+
+        Returns:
+            True if cache was set successfully, False otherwise (e.g., lock timeout).
         """
         cache_path = self._get_path(key)
         lock_path = self._get_lock_path(key)
@@ -136,9 +144,11 @@ class FileCache:
             with FileLock(str(lock_path), timeout=5):
                 with open(cache_path, "w", encoding="utf-8") as f:
                     json.dump(data, f, ensure_ascii=False, indent=2)
+                return True
         except Timeout:
-            # Lock timeout, silently fail
-            pass
+            # Lock timeout, log warning and return False
+            logger.warning(f"Cache set timeout for key: {key}")
+            return False
 
     def delete(self, key: str) -> None:
         """Delete cache entry.
@@ -161,31 +171,34 @@ class FileCache:
             except OSError:
                 pass
 
-    def clear(self) -> None:
+    def clear(self) -> int:
         """Clear all cache entries.
 
         Removes all cache files and their corresponding lock files.
-        """
-        # Clear cache files
-        for cache_file in self.cache_dir.glob("*.json"):
-            key = cache_file.stem
-            lock_path = self._get_lock_path(key)
+        Collects files first to avoid race conditions during iteration.
 
+        Returns:
+            Number of cache files deleted.
+        """
+        count = 0
+
+        # Collect all files first to avoid race conditions during iteration
+        cache_files = list(self.cache_dir.glob("*.json"))
+        lock_files = list(self.lock_dir.glob("*.lock"))
+
+        # Delete cache files
+        for cache_file in cache_files:
             try:
-                with FileLock(str(lock_path), timeout=5):
-                    if cache_file.exists():
-                        cache_file.unlink()
-            except Timeout:
-                # Lock timeout, try to delete without lock
-                try:
-                    if cache_file.exists():
-                        cache_file.unlink()
-                except OSError:
-                    pass
+                cache_file.unlink()
+                count += 1
+            except OSError:
+                pass
 
         # Clean up orphaned lock files
-        for lock_file in self.lock_dir.glob("*.lock"):
+        for lock_file in lock_files:
             try:
                 lock_file.unlink()
             except OSError:
                 pass
+
+        return count

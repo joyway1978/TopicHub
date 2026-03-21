@@ -29,37 +29,65 @@ class TestFileCache:
         assert lock_dir.exists()
 
     def test_sanitize_key(self, cache):
-        """Key sanitization replaces / and : with _"""
-        assert cache._sanitize_key("key/with/slashes") == "key_with_slashes"
-        assert cache._sanitize_key("key:with:colons") == "key_with_colons"
-        assert cache._sanitize_key("key/with:both") == "key_with_both"
-        assert cache._sanitize_key("normal_key") == "normal_key"
+        """Key sanitization uses SHA256 hash for security"""
+        import hashlib
+
+        # Verify keys are hashed (32-char hex string)
+        result = cache._sanitize_key("key/with/slashes")
+        assert len(result) == 32
+        assert all(c in '0123456789abcdef' for c in result)
+
+        # Same key produces same hash
+        assert cache._sanitize_key("test_key") == cache._sanitize_key("test_key")
+
+        # Different keys produce different hashes (collision unlikely)
+        assert cache._sanitize_key("key1") != cache._sanitize_key("key2")
+
+        # Path traversal attempts are safely handled
+        key_traversal = "../../../etc/passwd"
+        sanitized = cache._sanitize_key(key_traversal)
+        assert "/" not in sanitized
+        assert ".." not in sanitized
+        assert len(sanitized) == 32
+
+        # Special characters are handled
+        key_special = "key:with:colons"
+        sanitized = cache._sanitize_key(key_special)
+        assert ":" not in sanitized
+        assert len(sanitized) == 32
 
     def test_get_path(self, cache, tmp_path):
-        """get_path returns correct file path"""
+        """get_path returns correct file path with hashed key"""
         path = cache._get_path("test_key")
-        expected = tmp_path / "cache" / "test_key.json"
-        assert path == expected
+        # Path should use hashed key
+        assert path.parent == tmp_path / "cache"
+        assert path.suffix == ".json"
+        # Filename should be 32-char hash + .json
+        assert len(path.stem) == 32
 
     def test_get_lock_path(self, cache, tmp_path):
-        """get_lock_path returns correct lock file path"""
+        """get_lock_path returns correct lock file path with hashed key"""
         path = cache._get_lock_path("test_key")
-        expected = tmp_path / "cache" / ".locks" / "test_key.lock"
-        assert path == expected
+        # Path should use hashed key
+        assert path.parent == tmp_path / "cache" / ".locks"
+        assert path.suffix == ".lock"
+        # Filename should be 32-char hash + .lock
+        assert len(path.stem) == 32
 
     def test_set_and_get(self, cache):
         """Basic set and get operations"""
-        cache.set("key1", "value1")
+        # set() now returns bool indicating success
+        assert cache.set("key1", "value1") is True
         assert cache.get("key1") == "value1"
 
         # Test different value types
-        cache.set("key2", {"nested": "dict"})
+        assert cache.set("key2", {"nested": "dict"}) is True
         assert cache.get("key2") == {"nested": "dict"}
 
-        cache.set("key3", [1, 2, 3])
+        assert cache.set("key3", [1, 2, 3]) is True
         assert cache.get("key3") == [1, 2, 3]
 
-        cache.set("key4", 123)
+        assert cache.set("key4", 123) is True
         assert cache.get("key4") == 123
 
     def test_get_nonexistent_key(self, cache):
@@ -79,25 +107,26 @@ class TestFileCache:
         cache.delete("nonexistent")  # Should not raise
 
     def test_clear(self, cache):
-        """clear removes all cache entries"""
+        """clear removes all cache entries and returns count"""
         cache.set("key1", "value1")
         cache.set("key2", "value2")
         cache.set("key3", "value3")
 
-        cache.clear()
+        count = cache.clear()
 
         assert cache.get("key1") is None
         assert cache.get("key2") is None
         assert cache.get("key3") is None
+        assert count == 3
 
     def test_ttl_expiration(self, cache):
         """Cache entries expire after TTL"""
-        # Set with 0.1 second TTL
-        cache.set("key1", "value1", ttl=0.1)
+        # Set with very short TTL
+        cache.set("key1", "value1", ttl=0.05)
         assert cache.get("key1") == "value1"
 
-        # Wait for expiration
-        time.sleep(0.2)
+        # Wait for expiration (slightly longer than TTL)
+        time.sleep(0.1)
         assert cache.get("key1") is None
 
     def test_ttl_default(self, cache, tmp_path):
@@ -152,19 +181,42 @@ class TestFileCache:
         assert not cache_path.exists()
 
     def test_key_with_special_characters(self, cache):
-        """Keys with / and : are handled correctly"""
-        cache.set("path/to/key", "value1")
-        cache.set("http://example.com", "value2")
-
+        """Keys with special characters are handled correctly via hashing"""
+        # Keys with path-like characters
+        assert cache.set("path/to/key", "value1") is True
         assert cache.get("path/to/key") == "value1"
+
+        # Keys with URL-like characters
+        assert cache.set("http://example.com", "value2") is True
         assert cache.get("http://example.com") == "value2"
+
+        # Keys that would be path traversal attempts
+        assert cache.set("../../../etc/passwd", "value3") is True
+        assert cache.get("../../../etc/passwd") == "value3"
+
+        # Keys with dots
+        assert cache.set(".", "value4") is True
+        assert cache.get(".") == "value4"
+        assert cache.set("..", "value5") is True
+        assert cache.get("..") == "value5"
 
     def test_overwrite_existing_key(self, cache):
         """Setting same key overwrites previous value"""
-        cache.set("key1", "value1")
-        cache.set("key1", "value2")
+        assert cache.set("key1", "value1") is True
+        assert cache.set("key1", "value2") is True
 
         assert cache.get("key1") == "value2"
+
+    def test_set_returns_bool(self, cache):
+        """set() method returns boolean indicating success"""
+        # Normal set should return True
+        result = cache.set("key1", "value1")
+        assert isinstance(result, bool)
+        assert result is True
+
+        # Multiple sets should all return True
+        for i in range(5):
+            assert cache.set(f"key{i}", f"value{i}") is True
 
 
 class TestFileCacheConcurrency:
