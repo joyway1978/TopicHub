@@ -36,6 +36,20 @@
 - [ ] 添加 CI 配置（GitHub Actions）- 需要仓库
 - [ ] 添加代码覆盖率报告 - 运行 `pytest --cov`
 
+### /plan-eng-review 2026-03-21 新增
+
+- [ ] **TODO 1: 添加 Playwright 启动失败处理**
+  - **What**: 当 Chromium 未安装时提供清晰的安装指引
+  - **Why**: 首次使用常见失败场景，当前错误是原始 Python 堆栈
+  - **Context**: 在 `core/context.py` PlaywrightContext 中捕获启动异常，转换为友好错误消息
+  - **Blocked by**: 无
+
+- [ ] **TODO 2: 添加边界情况单元测试**
+  - **What**: 为所有平台 Spider 添加空数据、缺失字段的测试用例
+  - **Why**: 提高测试覆盖率，验证鲁棒性，防止回归
+  - **Context**: 当前测试只覆盖正常路径，需添加 `test_parse_empty_data`、`test_parse_missing_fields` 等
+  - **Blocked by**: 无
+
 ## 工程审查记录
 
 ### 审查日期

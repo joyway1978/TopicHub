@@ -10,7 +10,7 @@ import threading
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Generator, List, Optional
 
 
 # Adapter for datetime objects to handle timezone-aware datetimes in SQLite
@@ -72,7 +72,7 @@ class SQLiteQueue:
         return self._local.connection
 
     @contextmanager
-    def _get_conn(self):
+    def _get_conn(self) -> Generator[sqlite3.Connection, None, None]:
         """Context manager for database connections.
 
         Yields:
@@ -209,7 +209,9 @@ class SQLiteQueue:
             )
             conn.execute("COMMIT")
 
-            return {
+            # Build return data after transaction is committed
+            # This ensures transaction integrity - all DB operations complete first
+            task_data = {
                 "id": row["id"],
                 "task_type": row["task_type"],
                 "payload": json.loads(row["payload"]),
@@ -219,6 +221,7 @@ class SQLiteQueue:
                 "created_at": row["created_at"],
                 "scheduled_at": row["scheduled_at"]
             }
+            return task_data
         except Exception:
             conn.execute("ROLLBACK")
             raise
@@ -228,7 +231,7 @@ class SQLiteQueue:
         task_id: int,
         success: bool = True,
         error: Optional[str] = None
-    ) -> None:
+    ) -> bool:
         """Mark a task as completed or failed.
 
         If the task failed and hasn't exceeded max retries, it will be
@@ -238,8 +241,20 @@ class SQLiteQueue:
             task_id: The ID of the task to complete.
             success: Whether the task completed successfully.
             error: Error message if the task failed.
+
+        Returns:
+            True if the task was found and updated, False if the task does not exist.
         """
         with self._get_conn() as conn:
+            # First check if task exists
+            row = conn.execute(
+                "SELECT retry_count, max_retries FROM tasks WHERE id = ?",
+                (task_id,)
+            ).fetchone()
+
+            if not row:
+                return False
+
             if success:
                 conn.execute(
                     """
@@ -250,13 +265,7 @@ class SQLiteQueue:
                     (task_id,)
                 )
             else:
-                # Check if we should retry
-                row = conn.execute(
-                    "SELECT retry_count, max_retries FROM tasks WHERE id = ?",
-                    (task_id,)
-                ).fetchone()
-
-                if row and row["retry_count"] < row["max_retries"]:
+                if row["retry_count"] < row["max_retries"]:
                     # Calculate exponential backoff: 60s, 120s, 240s...
                     retry_delay = 60 * (2 ** row["retry_count"])
                     conn.execute(
@@ -264,11 +273,11 @@ class SQLiteQueue:
                         UPDATE tasks
                         SET status = 'pending',
                             retry_count = retry_count + 1,
-                            scheduled_at = datetime(CURRENT_TIMESTAMP, '+{} seconds'),
+                            scheduled_at = datetime(CURRENT_TIMESTAMP, ?),
                             error_message = ?
                         WHERE id = ?
-                        """.format(retry_delay),
-                        (error, task_id)
+                        """,
+                        (f"+{retry_delay} seconds", error, task_id)
                     )
                 else:
                     # Mark as permanently failed
@@ -280,6 +289,7 @@ class SQLiteQueue:
                         """,
                         (error, task_id)
                     )
+            return True
 
     def get_stats(self) -> Dict[str, int]:
         """Get queue statistics by status.
@@ -317,8 +327,9 @@ class SQLiteQueue:
                 """
                 DELETE FROM tasks
                 WHERE status IN ('completed', 'failed')
-                AND created_at < datetime(CURRENT_TIMESTAMP, '-{} days')
-                """.format(days)
+                AND created_at < datetime(CURRENT_TIMESTAMP, ?)
+                """,
+                (f"-{days} days",)
             )
             return cursor.rowcount
 
@@ -374,8 +385,9 @@ class SQLiteQueue:
                 SET status = 'pending',
                     processed_at = NULL
                 WHERE status = 'processing'
-                AND processed_at < datetime(CURRENT_TIMESTAMP, '-{} minutes')
-                """.format(timeout_minutes)
+                AND processed_at < datetime(CURRENT_TIMESTAMP, ?)
+                """,
+                (f"-{timeout_minutes} minutes",)
             )
             return cursor.rowcount
 

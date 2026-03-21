@@ -120,8 +120,9 @@ class TestSQLiteQueueBasic:
         task_id = queue.enqueue("test_task", {})
         queue.dequeue()
 
-        queue.complete(task_id, success=True)
+        result = queue.complete(task_id, success=True)
 
+        assert result is True
         task = queue.get_task(task_id)
         assert task["status"] == "completed"
 
@@ -461,16 +462,22 @@ class TestSQLiteQueueConcurrency:
 
         results = []
         errors = []
+        ready_event = threading.Event()
+        completed_count = {'count': 0}
+        lock = threading.Lock()
 
         def dequeue_tasks():
             try:
+                # Wait for all threads to be ready
+                ready_event.wait()
+
                 while True:
                     task = queue.dequeue()
                     if task is None:
                         break
-                    results.append(task)
-                    # Simulate some work
-                    time.sleep(0.001)
+                    with lock:
+                        results.append(task)
+                        completed_count['count'] += 1
                     queue.complete(task["id"], success=True)
             except Exception as e:
                 errors.append(str(e))
@@ -480,6 +487,9 @@ class TestSQLiteQueueConcurrency:
             t = threading.Thread(target=dequeue_tasks)
             threads.append(t)
             t.start()
+
+        # Signal all threads to start processing simultaneously
+        ready_event.set()
 
         for t in threads:
             t.join()
@@ -624,8 +634,9 @@ class TestSQLiteQueueEdgeCases:
         assert task is None
 
     def test_complete_nonexistent_task(self, queue):
-        """Test completing a task that doesn't exist (should not raise)."""
-        queue.complete(99999, success=True)  # Should not raise
+        """Test completing a task that doesn't exist returns False."""
+        result = queue.complete(99999, success=True)
+        assert result is False
 
     def test_empty_payload(self, queue):
         """Test task with empty payload."""
