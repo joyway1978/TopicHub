@@ -162,3 +162,16 @@ All feature development must follow this workflow:
 - PR合并代码**之前**，必须使用 `/review` 进行代码审查
 - 代码发布**之前**，必须使用 `/document-release` 更新文档
 - 审核不通过时，根据反馈修改计划或代码，然后重新审核
+
+## Design System
+
+**所有视觉和 UI 决策必须参考 `DESIGN.md`。**
+
+设计系统概述：
+- **美学方向：** 编辑数据感 (Editorial Data-Driven)
+- **配色：** 深色模式优先，主色 Indigo-600 (#4F46E5)，热力渐变（红→橙→绿）
+- **字体：** Plus Jakarta Sans (标题) + Inter/Noto Sans SC (正文) + JetBrains Mono (数字)
+- **间距：** 4px 基础单位，紧凑密度适合列表扫描
+- **动效：** 有目的性 (150-300ms)，服务于理解而非装饰
+
+在修改任何前端代码前，先阅读 `DESIGN.md` 确保符合设计规范。不要偏离设计系统，除非获得明确用户批准。
