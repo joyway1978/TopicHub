@@ -30,8 +30,8 @@ class BaiduSpider(BaseSpider):
             const result = [];
 
             items.forEach((item, index) => {
-                // 排名
-                const rankEl = item.querySelector('.index_1Ew5p');
+                // 排名 - 在第一个 a 标签（img-wrapper_29V76 类）中
+                const rankEl = item.querySelector('.img-wrapper_29V76, .index_1Ew5p');
                 let rank = index + 1;
                 if (rankEl) {
                     const rankText = rankEl.textContent.trim();
@@ -41,23 +41,16 @@ class BaiduSpider(BaseSpider):
                     }
                 }
 
-                // 标题和链接
-                const titleEl = item.querySelector('a');
+                // 标题和链接 - 使用 title_dIF3B 类选择器
+                const titleEl = item.querySelector('.title_dIF3B, .title-wrap a');
                 const title = titleEl ? titleEl.textContent.trim() : '';
                 const url = titleEl ? titleEl.href : '';
 
-                // 热搜指数
-                const hotEl = item.querySelector('.hot-index_1Bl1Y, .heat-score');
+                // 热搜指数 - 使用包含 hot-index 的属性选择器（类名是动态生成的）
+                const hotEl = item.querySelector('[class*="hot-index"], .heat-score');
                 let hot_value = '';
                 if (hotEl) {
                     hot_value = hotEl.textContent.trim();
-                } else {
-                    // 尝试从文本中提取数字作为热度
-                    const textContent = item.textContent;
-                    const match = textContent.match(/(\\d+)/);
-                    if (match) {
-                        hot_value = match[1];
-                    }
                 }
 
                 if (title) {
