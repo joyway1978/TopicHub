@@ -104,22 +104,112 @@ class TestConfigShowCommand:
 class TestConfigGetCommand:
     """Tests for config get command."""
 
-    def test_get_not_implemented(self):
-        """Test that get command shows not implemented message."""
-        runner = CliRunner()
-        result = runner.invoke(cli, ["config", "get", "some.key"])
+    def test_get_existing_key(self, tmp_path):
+        """Test getting an existing config key."""
+        config_file = tmp_path / "topic-hub.yaml"
+        config_file.write_text("database:\n  url: sqlite:///test.db\n")
 
-        assert result.exit_code == 0
-        assert "Not implemented yet" in result.output
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            runner = CliRunner()
+            result = runner.invoke(cli, ["config", "get", "database.url"])
+
+            assert result.exit_code == 0
+            assert "database.url" in result.output
+            assert "sqlite:///test.db" in result.output
+
+    def test_get_nonexistent_key(self, tmp_path):
+        """Test getting a non-existent config key."""
+        config_file = tmp_path / "topic-hub.yaml"
+        config_file.write_text("test: config\n")
+
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            runner = CliRunner()
+            result = runner.invoke(cli, ["config", "get", "nonexistent.key"])
+
+            assert result.exit_code == 0
+            assert "not found" in result.output
+
+    def test_get_no_config(self, tmp_path):
+        """Test getting when no config exists."""
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            with patch("cli.commands.config.DEFAULT_CONFIG_FILE", tmp_path / "nonexistent.yaml"):
+                runner = CliRunner()
+                result = runner.invoke(cli, ["config", "get", "some.key"])
+
+                assert result.exit_code == 0
 
 
 class TestConfigSetCommand:
     """Tests for config set command."""
 
-    def test_set_not_implemented(self):
-        """Test that set command shows not implemented message."""
-        runner = CliRunner()
-        result = runner.invoke(cli, ["config", "set", "some.key", "value"])
+    def test_set_existing_key(self, tmp_path):
+        """Test setting an existing config key."""
+        config_file = tmp_path / "topic-hub.yaml"
+        config_file.write_text("database:\n  url: sqlite:///old.db\n")
 
-        assert result.exit_code == 0
-        assert "Not implemented yet" in result.output
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            runner = CliRunner()
+            result = runner.invoke(cli, ["config", "set", "database.url", "sqlite:///new.db"])
+
+            assert result.exit_code == 0
+            assert "Set database.url" in result.output
+
+            # Verify the config was updated
+            content = config_file.read_text()
+            assert "sqlite:///new.db" in content
+
+    def test_set_new_key(self, tmp_path):
+        """Test setting a new config key."""
+        config_file = tmp_path / "topic-hub.yaml"
+        config_file.write_text("test: config\n")
+
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            runner = CliRunner()
+            result = runner.invoke(cli, ["config", "set", "defaults.limit", "100"])
+
+            assert result.exit_code == 0
+            assert "Set defaults.limit" in result.output
+
+            # Verify the config was updated
+            content = config_file.read_text()
+            assert "limit: 100" in content
+
+    def test_set_boolean_value(self, tmp_path):
+        """Test setting a boolean config value."""
+        config_file = tmp_path / "topic-hub.yaml"
+        config_file.write_text("platforms:\n  weibo:\n    enabled: false\n")
+
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            runner = CliRunner()
+            result = runner.invoke(cli, ["config", "set", "platforms.weibo.enabled", "true"])
+
+            assert result.exit_code == 0
+            assert "Set platforms.weibo.enabled" in result.output
+
+            # Verify the config was updated
+            content = config_file.read_text()
+            assert "enabled: true" in content
+
+    def test_set_no_config(self, tmp_path):
+        """Test setting when no config exists."""
+        with patch("pathlib.Path.cwd") as mock_cwd:
+            mock_cwd.return_value = tmp_path
+
+            with patch("cli.commands.config.DEFAULT_CONFIG_FILE", tmp_path / "nonexistent.yaml"):
+                runner = CliRunner()
+                result = runner.invoke(cli, ["config", "set", "some.key", "value"])
+
+                assert result.exit_code == 0
+                assert "No configuration file found" in result.output
