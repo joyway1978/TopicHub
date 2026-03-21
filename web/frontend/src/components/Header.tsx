@@ -34,7 +34,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-150',
+                  'px-3 py-2.5 rounded-md text-sm font-medium transition-all duration-150 min-h-[44px] flex items-center',
                   pathname === item.href
                     ? 'text-foreground bg-elevated'
                     : 'text-foreground-secondary hover:text-foreground hover:bg-surface'
@@ -53,7 +53,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                'px-2 py-1.5 rounded-md text-xs font-medium transition-all duration-150',
+                'px-2 py-2 rounded-md text-xs font-medium transition-all duration-150 min-h-[40px] flex items-center',
                 pathname === item.href
                   ? 'text-foreground bg-elevated'
                   : 'text-foreground-secondary hover:text-foreground'

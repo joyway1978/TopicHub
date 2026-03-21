@@ -88,20 +88,20 @@ export function TopicCard({ title, rank, hotValue, platform, url, category, crea
 
         {/* Content */}
         <div className="min-w-0 overflow-hidden">
-          <h3 className="font-medium text-base leading-relaxed mb-1 truncate">
+          <h2 className="font-medium text-base leading-relaxed mb-1 truncate">
             {url ? (
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary transition-colors duration-150"
+                className="hover:text-primary transition-colors duration-150 block py-2 -my-2"
               >
                 {title}
               </a>
             ) : (
               title
             )}
-          </h3>
+          </h2>
           <div className="flex items-center gap-3 flex-wrap">
             <span className="platform-badge">
               {platform}

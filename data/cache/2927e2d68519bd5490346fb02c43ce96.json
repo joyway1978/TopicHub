@@ -1,0 +1,1011 @@
+{
+  "value": {
+    "items": [
+      {
+        "id": 1380,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_59",
+        "title": "青梅竹马，终成眷属",
+        "rank": 60,
+        "hot_value": "播放: 60.7万 | UP: 暖暖猫meme",
+        "url": "https://www.bilibili.com/video/BV1aWw2zgEqx",
+        "category": null,
+        "extra_data": {
+          "play_count": "60.7万",
+          "up_name": "暖暖猫meme",
+          "danmaku_count": "",
+          "original_id": "video_59"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1379,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_58",
+        "title": "出租车师傅不像好人，怎么让他不对我犯罪",
+        "rank": 59,
+        "hot_value": "播放: 317.4万 | UP: 徐五八",
+        "url": "https://www.bilibili.com/video/BV1wWw1zHE66",
+        "category": null,
+        "extra_data": {
+          "play_count": "317.4万",
+          "up_name": "徐五八",
+          "danmaku_count": "",
+          "original_id": "video_58"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1378,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_57",
+        "title": "人生在世   帅气二字",
+        "rank": 58,
+        "hot_value": "播放: 176.3万 | UP: 把土豆打成土豆泥TwT",
+        "url": "https://www.bilibili.com/video/BV1pUwtz3Eta",
+        "category": null,
+        "extra_data": {
+          "play_count": "176.3万",
+          "up_name": "把土豆打成土豆泥TwT",
+          "danmaku_count": "",
+          "original_id": "video_57"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1377,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_56",
+        "title": "卡进后室，无法下班.....",
+        "rank": 57,
+        "hot_value": "播放: 240.5万 | UP: -三三三元",
+        "url": "https://www.bilibili.com/video/BV1YBwoz6ECK",
+        "category": null,
+        "extra_data": {
+          "play_count": "240.5万",
+          "up_name": "-三三三元",
+          "danmaku_count": "",
+          "original_id": "video_56"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1376,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_55",
+        "title": "大妈救火后被问为啥不报警，回答把消防员“整蒙了”……为大妈的勇敢点赞！也提醒大家：如有意外情况第一时间报警处理。火警电话119！",
+        "rank": 56,
+        "hot_value": "播放: 191万 | UP: 人民日报",
+        "url": "https://www.bilibili.com/video/BV1HzAjzrEHP",
+        "category": null,
+        "extra_data": {
+          "play_count": "191万",
+          "up_name": "人民日报",
+          "danmaku_count": "",
+          "original_id": "video_55"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1375,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_54",
+        "title": "你懂玻璃大炮？",
+        "rank": 55,
+        "hot_value": "播放: 351.2万 | UP: 一帆-浮生电竞",
+        "url": "https://www.bilibili.com/video/BV1gzwTzoEJD",
+        "category": null,
+        "extra_data": {
+          "play_count": "351.2万",
+          "up_name": "一帆-浮生电竞",
+          "danmaku_count": "",
+          "original_id": "video_54"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1374,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_53",
+        "title": "文 字 游 戏",
+        "rank": 54,
+        "hot_value": "播放: 352.3万 | UP: 是玉木呀",
+        "url": "https://www.bilibili.com/video/BV1CfwCzUEga",
+        "category": null,
+        "extra_data": {
+          "play_count": "352.3万",
+          "up_name": "是玉木呀",
+          "danmaku_count": "",
+          "original_id": "video_53"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1373,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_52",
+        "title": "“子弹要飞多久  才能变成和平的白鸽”",
+        "rank": 53,
+        "hot_value": "播放: 282.3万 | UP: 爱摆牌的龙龙1代摆",
+        "url": "https://www.bilibili.com/video/BV1PbwQzGErf",
+        "category": null,
+        "extra_data": {
+          "play_count": "282.3万",
+          "up_name": "爱摆牌的龙龙1代摆",
+          "danmaku_count": "",
+          "original_id": "video_52"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1372,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_51",
+        "title": "《耀斑》俄语版",
+        "rank": 52,
+        "hot_value": "播放: 30万 | UP: 苏维埃阿尔法",
+        "url": "https://www.bilibili.com/video/BV1tVwizTEHp",
+        "category": null,
+        "extra_data": {
+          "play_count": "30万",
+          "up_name": "苏维埃阿尔法",
+          "danmaku_count": "",
+          "original_id": "video_51"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1371,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_50",
+        "title": "靠火锅店老板的狗当宠物博主的一天",
+        "rank": 51,
+        "hot_value": "播放: 66.5万 | UP: 逻辑猫快乐柠檬",
+        "url": "https://www.bilibili.com/video/BV1hqwXzREQf",
+        "category": null,
+        "extra_data": {
+          "play_count": "66.5万",
+          "up_name": "逻辑猫快乐柠檬",
+          "danmaku_count": "",
+          "original_id": "video_50"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1370,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_49",
+        "title": "《我最爱吃板面了》",
+        "rank": 50,
+        "hot_value": "播放: 406.3万 | UP: 邢三狗子",
+        "url": "https://www.bilibili.com/video/BV1TUwXzEEHc",
+        "category": null,
+        "extra_data": {
+          "play_count": "406.3万",
+          "up_name": "邢三狗子",
+          "danmaku_count": "",
+          "original_id": "video_49"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1369,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_48",
+        "title": "阿坝公安37岁民警额旺格拉同志牺牲画面公布，向英雄致敬！",
+        "rank": 49,
+        "hot_value": "播放: 42.4万 | UP: 新华网",
+        "url": "https://www.bilibili.com/video/BV1HSAnznEwN",
+        "category": null,
+        "extra_data": {
+          "play_count": "42.4万",
+          "up_name": "新华网",
+          "danmaku_count": "",
+          "original_id": "video_48"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1368,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_47",
+        "title": "【洛天依原创】MONTAGEM PITTY",
+        "rank": 48,
+        "hot_value": "播放: 57.2万 | UP: 见过夏天P",
+        "url": "https://www.bilibili.com/video/BV1mBwNzUEAX",
+        "category": null,
+        "extra_data": {
+          "play_count": "57.2万",
+          "up_name": "见过夏天P",
+          "danmaku_count": "",
+          "original_id": "video_47"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1367,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_46",
+        "title": "这首热门歌曲献给每一位童年坎坷的人 | 《Without You》现已上线",
+        "rank": 47,
+        "hot_value": "播放: 135.5万 | UP: appleby_music",
+        "url": "https://www.bilibili.com/video/BV1GowkzwE5c",
+        "category": null,
+        "extra_data": {
+          "play_count": "135.5万",
+          "up_name": "appleby_music",
+          "danmaku_count": "",
+          "original_id": "video_46"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1366,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_45",
+        "title": "自己都笑不活了",
+        "rank": 46,
+        "hot_value": "播放: 270万 | UP: 小八JJay",
+        "url": "https://www.bilibili.com/video/BV1MPwXzEEfb",
+        "category": null,
+        "extra_data": {
+          "play_count": "270万",
+          "up_name": "小八JJay",
+          "danmaku_count": "",
+          "original_id": "video_45"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1365,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_44",
+        "title": "炒饭实力排行",
+        "rank": 45,
+        "hot_value": "播放: 405.1万 | UP: 东方日出哇",
+        "url": "https://www.bilibili.com/video/BV1KDwazxEJH",
+        "category": null,
+        "extra_data": {
+          "play_count": "405.1万",
+          "up_name": "东方日出哇",
+          "danmaku_count": "",
+          "original_id": "video_44"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1364,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_43",
+        "title": "野孩子与猪",
+        "rank": 44,
+        "hot_value": "播放: 86.1万 | UP: 小八锅包肉",
+        "url": "https://www.bilibili.com/video/BV1TdwizBE3x",
+        "category": null,
+        "extra_data": {
+          "play_count": "86.1万",
+          "up_name": "小八锅包肉",
+          "danmaku_count": "",
+          "original_id": "video_43"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1363,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_42",
+        "title": "在环球影城跳过凯瑟琳的对话",
+        "rank": 43,
+        "hot_value": "播放: 49万 | UP: 鼎芸",
+        "url": "https://www.bilibili.com/video/BV1hpAEzcE2i",
+        "category": null,
+        "extra_data": {
+          "play_count": "49万",
+          "up_name": "鼎芸",
+          "danmaku_count": "",
+          "original_id": "video_42"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1362,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_41",
+        "title": "🐧兄弟请不起律师请了你🐧",
+        "rank": 42,
+        "hot_value": "播放: 37.5万 | UP: 乌托邦企鹅",
+        "url": "https://www.bilibili.com/video/BV1qUwYz1E3f",
+        "category": null,
+        "extra_data": {
+          "play_count": "37.5万",
+          "up_name": "乌托邦企鹅",
+          "danmaku_count": "",
+          "original_id": "video_41"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1361,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_40",
+        "title": "不 知 火 强",
+        "rank": 41,
+        "hot_value": "播放: 113.8万 | UP: 我叫小渔人",
+        "url": "https://www.bilibili.com/video/BV1WkwvzbEmZ",
+        "category": null,
+        "extra_data": {
+          "play_count": "113.8万",
+          "up_name": "我叫小渔人",
+          "danmaku_count": "",
+          "original_id": "video_40"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1360,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_39",
+        "title": "美伊战争现在打成啥样了？【军事榨菜47】",
+        "rank": 40,
+        "hot_value": "播放: 397.8万 | UP: 花岗岩工作室",
+        "url": "https://www.bilibili.com/video/BV1R7wvzyE5M",
+        "category": null,
+        "extra_data": {
+          "play_count": "397.8万",
+          "up_name": "花岗岩工作室",
+          "danmaku_count": "",
+          "original_id": "video_39"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1359,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_38",
+        "title": "雷霆语言从何而来？",
+        "rank": 39,
+        "hot_value": "播放: 115.4万 | UP: 玉玉__",
+        "url": "https://www.bilibili.com/video/BV1BpwXzNExk",
+        "category": null,
+        "extra_data": {
+          "play_count": "115.4万",
+          "up_name": "玉玉__",
+          "danmaku_count": "",
+          "original_id": "video_38"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1358,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_37",
+        "title": "我去真神了这游戏，不开挂根本通不了关？爆肝一个月打破关卡！【西游大战僵尸2】",
+        "rank": 38,
+        "hot_value": "播放: 19.5万 | UP: 谁不重要i",
+        "url": "https://www.bilibili.com/video/BV1g7AxzmEoa",
+        "category": null,
+        "extra_data": {
+          "play_count": "19.5万",
+          "up_name": "谁不重要i",
+          "danmaku_count": "",
+          "original_id": "video_37"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1357,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_36",
+        "title": "什么样的绝世猛男，才能终结吃人的五代十国！",
+        "rank": 37,
+        "hot_value": "播放: 516.2万 | UP: 海棠家的大肥鱼",
+        "url": "https://www.bilibili.com/video/BV1yQwTzmELs",
+        "category": null,
+        "extra_data": {
+          "play_count": "516.2万",
+          "up_name": "海棠家的大肥鱼",
+          "danmaku_count": "",
+          "original_id": "video_36"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1356,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_35",
+        "title": "我在你们心中就那么老吗？都快活成兵马俑了！",
+        "rank": 36,
+        "hot_value": "播放: 55.5万 | UP: 板娘小薇",
+        "url": "https://www.bilibili.com/video/BV1dyw7zAE6F",
+        "category": null,
+        "extra_data": {
+          "play_count": "55.5万",
+          "up_name": "板娘小薇",
+          "danmaku_count": "",
+          "original_id": "video_35"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1355,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_34",
+        "title": "讷",
+        "rank": 35,
+        "hot_value": "播放: 34.1万 | UP: 水生植物人owo",
+        "url": "https://www.bilibili.com/video/BV1ZnwEzBEQx",
+        "category": null,
+        "extra_data": {
+          "play_count": "34.1万",
+          "up_name": "水生植物人owo",
+          "danmaku_count": "",
+          "original_id": "video_34"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1354,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_33",
+        "title": "这些离谱的魔改歌曲，这是一首比一首离谱！",
+        "rank": 34,
+        "hot_value": "播放: 713.2万 | UP: 熊二排行",
+        "url": "https://www.bilibili.com/video/BV1WZwezbEXh",
+        "category": null,
+        "extra_data": {
+          "play_count": "713.2万",
+          "up_name": "熊二排行",
+          "danmaku_count": "",
+          "original_id": "video_33"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1353,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_32",
+        "title": "你可能不认识我，但你可能听过我写的歌^ ^",
+        "rank": 33,
+        "hot_value": "播放: 122万 | UP: 失落花园-",
+        "url": "https://www.bilibili.com/video/BV1YZwkzhErg",
+        "category": null,
+        "extra_data": {
+          "play_count": "122万",
+          "up_name": "失落花园-",
+          "danmaku_count": "",
+          "original_id": "video_32"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1352,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_31",
+        "title": "当我对日本人用不知火舞语录！！！",
+        "rank": 32,
+        "hot_value": "播放: 246.3万 | UP: 你哇哥233",
+        "url": "https://www.bilibili.com/video/BV1YowkzwEab",
+        "category": null,
+        "extra_data": {
+          "play_count": "246.3万",
+          "up_name": "你哇哥233",
+          "danmaku_count": "",
+          "original_id": "video_31"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1351,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_30",
+        "title": "【苏新皓｜4K直拍】散落的华服(Versace on the floor) 直拍｜与生俱来·19岁生日分享会",
+        "rank": 31,
+        "hot_value": "播放: 12.2万 | UP: JUSTSU_苏新皓",
+        "url": "https://www.bilibili.com/video/BV1TLAHzYEjd",
+        "category": null,
+        "extra_data": {
+          "play_count": "12.2万",
+          "up_name": "JUSTSU_苏新皓",
+          "danmaku_count": "",
+          "original_id": "video_30"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1350,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_29",
+        "title": "【重音Teio】说谎的哈基米（原曲不使用）",
+        "rank": 30,
+        "hot_value": "播放: 46.3万 | UP: 慎啸",
+        "url": "https://www.bilibili.com/video/BV14AwrzJEjD",
+        "category": null,
+        "extra_data": {
+          "play_count": "46.3万",
+          "up_name": "慎啸",
+          "danmaku_count": "",
+          "original_id": "video_29"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1349,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_28",
+        "title": "靠着学来的手语舞，客客气气的冒犯聋人",
+        "rank": 29,
+        "hot_value": "播放: 21.9万 | UP: 手语星球的闪电超人",
+        "url": "https://www.bilibili.com/video/BV14qAnzbERM",
+        "category": null,
+        "extra_data": {
+          "play_count": "21.9万",
+          "up_name": "手语星球的闪电超人",
+          "danmaku_count": "",
+          "original_id": "video_28"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1348,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_27",
+        "title": "我们对妙瓦底园区执行侦查",
+        "rank": 28,
+        "hot_value": "播放: 151万 | UP: 大漠叔叔",
+        "url": "https://www.bilibili.com/video/BV1yZwCznEtX",
+        "category": null,
+        "extra_data": {
+          "play_count": "151万",
+          "up_name": "大漠叔叔",
+          "danmaku_count": "",
+          "original_id": "video_27"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1347,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_26",
+        "title": "刺妮和程北苓之【小阮篇】第一期开启！撞上她的车，却被她赖上了",
+        "rank": 27,
+        "hot_value": "播放: 60.2万 | UP: 刺妮酱",
+        "url": "https://www.bilibili.com/video/BV1rKAnzSEGC",
+        "category": null,
+        "extra_data": {
+          "play_count": "60.2万",
+          "up_name": "刺妮酱",
+          "danmaku_count": "",
+          "original_id": "video_26"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1346,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_25",
+        "title": "“仙人鸣人，归来！”",
+        "rank": 26,
+        "hot_value": "播放: 63.5万 | UP: 小羊肖恩max",
+        "url": "https://www.bilibili.com/video/BV1p2AnzpE87",
+        "category": null,
+        "extra_data": {
+          "play_count": "63.5万",
+          "up_name": "小羊肖恩max",
+          "danmaku_count": "",
+          "original_id": "video_25"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1345,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_24",
+        "title": "你可能不认识我，但可能听过我写的BGM！",
+        "rank": 25,
+        "hot_value": "播放: 27.5万 | UP: 所长sama",
+        "url": "https://www.bilibili.com/video/BV1RnAnzgEy4",
+        "category": null,
+        "extra_data": {
+          "play_count": "27.5万",
+          "up_name": "所长sama",
+          "danmaku_count": "",
+          "original_id": "video_24"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1344,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_23",
+        "title": "😯😯😯",
+        "rank": 24,
+        "hot_value": "播放: 27.2万 | UP: 维C永不加班",
+        "url": "https://www.bilibili.com/video/BV1vnAnzgEWL",
+        "category": null,
+        "extra_data": {
+          "play_count": "27.2万",
+          "up_name": "维C永不加班",
+          "danmaku_count": "",
+          "original_id": "video_23"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1343,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_22",
+        "title": "⚡️⚡️逆 天 擎 天 柱⚡️⚡️",
+        "rank": 23,
+        "hot_value": "播放: 35.3万 | UP: 瑄羽猫",
+        "url": "https://www.bilibili.com/video/BV1AAAnzXEQM",
+        "category": null,
+        "extra_data": {
+          "play_count": "35.3万",
+          "up_name": "瑄羽猫",
+          "danmaku_count": "",
+          "original_id": "video_22"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1342,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_21",
+        "title": "最害怕的一集",
+        "rank": 22,
+        "hot_value": "播放: 56.8万 | UP: 老番茄",
+        "url": "https://www.bilibili.com/video/BV1G9AWzLEMU",
+        "category": null,
+        "extra_data": {
+          "play_count": "56.8万",
+          "up_name": "老番茄",
+          "danmaku_count": "",
+          "original_id": "video_21"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1341,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_20",
+        "title": "咕咕嘎嘎",
+        "rank": 21,
+        "hot_value": "播放: 31.7万 | UP: 我金克丝超厉害",
+        "url": "https://www.bilibili.com/video/BV1asAnzqEiv",
+        "category": null,
+        "extra_data": {
+          "play_count": "31.7万",
+          "up_name": "我金克丝超厉害",
+          "danmaku_count": "",
+          "original_id": "video_20"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1340,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_19",
+        "title": "\"苦涩的沙 吹痛脸庞的感觉\"",
+        "rank": 20,
+        "hot_value": "播放: 200.7万 | UP: 我爱吃派大星",
+        "url": "https://www.bilibili.com/video/BV1tbwgzcEPZ",
+        "category": null,
+        "extra_data": {
+          "play_count": "200.7万",
+          "up_name": "我爱吃派大星",
+          "danmaku_count": "",
+          "original_id": "video_19"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1339,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_18",
+        "title": "【porushi】ブレインロット　踊ってみた【原创振付】",
+        "rank": 19,
+        "hot_value": "播放: 41.6万 | UP: porushi",
+        "url": "https://www.bilibili.com/video/BV14jwizNE8H",
+        "category": null,
+        "extra_data": {
+          "play_count": "41.6万",
+          "up_name": "porushi",
+          "danmaku_count": "",
+          "original_id": "video_18"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1338,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_17",
+        "title": "桐藤渚&圣园未花【无厘头剧场】#74",
+        "rank": 18,
+        "hot_value": "播放: 15.5万 | UP: 冷幽无厘头",
+        "url": "https://www.bilibili.com/video/BV1qGAnz1Eem",
+        "category": null,
+        "extra_data": {
+          "play_count": "15.5万",
+          "up_name": "冷幽无厘头",
+          "danmaku_count": "",
+          "original_id": "video_17"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1337,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_16",
+        "title": "“如何用「一句话 」立住一个「角色的人设」”",
+        "rank": 17,
+        "hot_value": "播放: 52.4万 | UP: 长安_ChangAn77",
+        "url": "https://www.bilibili.com/video/BV13FwCzFEFW",
+        "category": null,
+        "extra_data": {
+          "play_count": "52.4万",
+          "up_name": "长安_ChangAn77",
+          "danmaku_count": "",
+          "original_id": "video_16"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1336,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_15",
+        "title": "朱大饼越来越奇怪了。。。",
+        "rank": 16,
+        "hot_value": "播放: 38.3万 | UP: 颗粒状-KLZ",
+        "url": "https://www.bilibili.com/video/BV1csAJzUEv3",
+        "category": null,
+        "extra_data": {
+          "play_count": "38.3万",
+          "up_name": "颗粒状-KLZ",
+          "danmaku_count": "",
+          "original_id": "video_15"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1335,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_14",
+        "title": "奥特曼人气排行榜前十名，第一名毫无悬念",
+        "rank": 15,
+        "hot_value": "播放: 18.8万 | UP: 留书签",
+        "url": "https://www.bilibili.com/video/BV12fAHzAEcy",
+        "category": null,
+        "extra_data": {
+          "play_count": "18.8万",
+          "up_name": "留书签",
+          "danmaku_count": "",
+          "original_id": "video_14"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1334,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_13",
+        "title": "后来我从黑屋子里跑了出来，一脚踩碎了红发卡",
+        "rank": 14,
+        "hot_value": "播放: 677.7万 | UP: SUN是太阳啦-",
+        "url": "https://www.bilibili.com/video/BV177wxz9EMk",
+        "category": null,
+        "extra_data": {
+          "play_count": "677.7万",
+          "up_name": "SUN是太阳啦-",
+          "danmaku_count": "",
+          "original_id": "video_13"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1333,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_12",
+        "title": "你可能不认识我们，但一定听过我们的歌（Vicetone）",
+        "rank": 13,
+        "hot_value": "播放: 98.9万 | UP: VicetoneMusic",
+        "url": "https://www.bilibili.com/video/BV1D2AJzYE5H",
+        "category": null,
+        "extra_data": {
+          "play_count": "98.9万",
+          "up_name": "VicetoneMusic",
+          "danmaku_count": "",
+          "original_id": "video_12"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1332,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_11",
+        "title": "🐧你是基拉你是基拉🐧",
+        "rank": 12,
+        "hot_value": "播放: 56.2万 | UP: 川崎仁仁菜",
+        "url": "https://www.bilibili.com/video/BV1YYAszmEu5",
+        "category": null,
+        "extra_data": {
+          "play_count": "56.2万",
+          "up_name": "川崎仁仁菜",
+          "danmaku_count": "",
+          "original_id": "video_11"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      },
+      {
+        "id": 1331,
+        "platform_id": 3,
+        "platform": "bilibili",
+        "external_id": "bilibili_video_10",
+        "title": "【oc】兄妹的故事",
+        "rank": 11,
+        "hot_value": "播放: 34.7万 | UP: 倚阑SIDELESS",
+        "url": "https://www.bilibili.com/video/BV1KgwCzpEXT",
+        "category": null,
+        "extra_data": {
+          "play_count": "34.7万",
+          "up_name": "倚阑SIDELESS",
+          "danmaku_count": "",
+          "original_id": "video_10"
+        },
+        "fetch_time": "2026-03-21T19:22:14.229243",
+        "created_at": "2026-03-21T19:22:14",
+        "updated_at": "2026-03-21T19:22:14"
+      }
+    ],
+    "total": 420,
+    "limit": 50,
+    "offset": 0
+  },
+  "expire_at": 1774092715.512019,
+  "created_at": 1774092415.512019
+}
