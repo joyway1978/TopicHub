@@ -61,28 +61,33 @@
   .heat-bar {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 8px;
   }
 
   .heat-visual {
     width: 4px;
     border-radius: 2px;
-    transition: height 0.3s ease-out;
+    transition: all 0.3s ease-out;
+    flex-shrink: 0;
   }
 
   .heat-high .heat-visual {
     height: 32px;
     background: var(--heat-high);
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
   }
 
   .heat-medium .heat-visual {
     height: 24px;
     background: var(--heat-medium);
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.3);
   }
 
   .heat-low .heat-visual {
     height: 16px;
     background: var(--heat-low);
+    box-shadow: 0 0 4px rgba(16, 185, 129, 0.2);
   }
 
   /* Rank Styles */
@@ -238,5 +243,36 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+  }
+
+  /* Animation: Slide Up */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* Animation: Fade In */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
   }
 }

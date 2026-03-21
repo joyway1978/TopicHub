@@ -42,7 +42,8 @@ export default function PlatformsPage() {
     );
   }
 
-  const platforms = data?.platforms || [];
+  // API returns array directly or { platforms: [...] }
+  const platforms = Array.isArray(data) ? data : (data?.platforms || []);
 
   return (
     <div>

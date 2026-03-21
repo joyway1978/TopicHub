@@ -87,8 +87,8 @@ export function TopicCard({ title, rank, hotValue, platform, url, category, crea
         </div>
 
         {/* Content */}
-        <div className="min-w-0">
-          <h3 className="font-medium text-base leading-relaxed mb-1">
+        <div className="min-w-0 overflow-hidden">
+          <h3 className="font-medium text-base leading-relaxed mb-1 truncate">
             {url ? (
               <a
                 href={url}
