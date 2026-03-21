@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { cn } from "@/lib/utils";
 
 interface TopicCardProps {
@@ -62,6 +65,14 @@ function formatRelativeTime(dateStr?: string): string {
  */
 export function TopicCard({ title, rank, hotValue, platform, url, category, createdAt }: TopicCardProps) {
   const heatLevel = getHeatLevel(hotValue);
+  const [relativeTime, setRelativeTime] = useState<string>('');
+
+  // Format time on client-side only to avoid hydration mismatch
+  useEffect(() => {
+    if (createdAt) {
+      setRelativeTime(formatRelativeTime(createdAt));
+    }
+  }, [createdAt]);
 
   return (
     <div className="card-hover border-b border-border last:border-b-0">
@@ -126,7 +137,7 @@ export function TopicCard({ title, rank, hotValue, platform, url, category, crea
 
         {/* Time */}
         <div className="topic-time text-tiny text-foreground-muted whitespace-nowrap">
-          {createdAt ? formatRelativeTime(createdAt) : '--'}
+          {relativeTime || (createdAt ? '--' : '--')}
         </div>
       </div>
     </div>

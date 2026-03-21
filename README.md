@@ -107,6 +107,40 @@ curl http://localhost:8000/api/v1/topics/search/科技
 curl http://localhost:8000/api/v1/stats
 ```
 
+## 前端开发
+
+项目包含基于 Next.js 14 的前端界面，使用 React Query 进行数据获取，Tailwind CSS 进行样式设计。
+
+### 设计系统
+
+前端遵循 `DESIGN.md` 中定义的设计系统：
+- **美学方向**: 编辑数据感 (Editorial Data-Driven)
+- **配色**: 深色模式优先，主色调 Indigo (#4F46E5)
+- **字体**: Plus Jakarta Sans (标题) + Inter/Noto Sans SC (正文) + JetBrains Mono (数字)
+- **热力条**: 垂直设计，高/中/低三档颜色区分
+
+### 前端技术栈
+
+- **框架**: Next.js 14 (App Router)
+- **样式**: Tailwind CSS
+- **数据获取**: TanStack Query (React Query)
+- **组件**: 自定义组件库
+
+### 开发命令
+
+```bash
+cd web/frontend
+
+# 安装依赖
+npm install
+
+# 开发模式
+npm run dev
+
+# 构建生产版本
+npm run build
+```
+
 ## Docker 部署
 
 ### 使用 Docker Compose（推荐）
@@ -250,14 +284,20 @@ asyncio.run(main())
 │   ├── hackernews.py     # Hacker News 爬虫
 │   └── discovery.py      # 平台自动发现
 ├── web/                   # Web 服务
-│   └── backend/
-│       └── app/
-│           ├── main.py       # FastAPI 应用入口
-│           ├── config.py     # 配置管理
-│           ├── dependencies.py # 依赖注入
-│           ├── scheduler.py  # 定时任务
-│           ├── schemas.py    # Pydantic 模型
-│           └── api/v1/       # API 路由
+│   ├── backend/          # FastAPI 后端
+│   │   └── app/
+│   │       ├── main.py       # FastAPI 应用入口
+│   │       ├── config.py     # 配置管理
+│   │       ├── dependencies.py # 依赖注入
+│   │       ├── scheduler.py  # 定时任务
+│   │       ├── schemas.py    # Pydantic 模型
+│   │       └── api/v1/       # API 路由
+│   └── frontend/         # Next.js 前端
+│       ├── src/          # 源代码
+│       │   ├── app/      # 页面组件
+│       │   ├── components/  # UI 组件
+│       │   └── lib/      # 工具函数
+│       └── public/       # 静态资源
 ├── data/                  # 数据目录
 │   ├── topic_hub.db      # SQLite 数据库
 │   ├── queue/            # 任务队列数据
@@ -269,6 +309,8 @@ asyncio.run(main())
 ├── docker-compose.yml    # Docker Compose 配置
 ├── start.sh              # 启动脚本
 ├── README.md             # 使用说明
+├── CLAUDE.md             # 开发指南
+├── DESIGN.md             # 设计系统
 └── TODOS.md              # 待办事项
 ```
 

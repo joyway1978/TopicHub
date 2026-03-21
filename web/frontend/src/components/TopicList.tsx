@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { TopicCard } from './TopicCard';
 import type { Topic } from '@/lib/api';
 
@@ -22,6 +23,37 @@ function TopicSkeleton() {
       </div>
       <div className="skeleton w-16 h-6 rounded" />
       <div className="skeleton w-12 h-4 rounded" />
+    </div>
+  );
+}
+
+/**
+ * Animated topic item with client-side only animation delay
+ */
+function AnimatedTopicItem({ topic, index }: { topic: Topic; index: number }) {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    // Trigger animation after mount to avoid hydration mismatch
+    const timer = setTimeout(() => setIsVisible(true), index * 50);
+    return () => clearTimeout(timer);
+  }, [index]);
+
+  return (
+    <div
+      className={`transition-all duration-500 ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      }`}
+    >
+      <TopicCard
+        title={topic.title}
+        rank={topic.rank}
+        hotValue={topic.hot_value}
+        platform={topic.platform}
+        url={topic.url}
+        category={topic.category}
+        createdAt={topic.created_at}
+      />
     </div>
   );
 }
@@ -71,21 +103,7 @@ export function TopicList({ topics, isLoading, emptyMessage = '暂无话题数�
       {/* List */}
       <div className="px-6">
         {topics.map((topic, index) => (
-          <div
-            key={topic.id}
-            className="animate-slide-up"
-            style={{ animationDelay: `${index * 50}ms` }}
-          >
-            <TopicCard
-              title={topic.title}
-              rank={topic.rank}
-              hotValue={topic.hot_value}
-              platform={topic.platform}
-              url={topic.url}
-              category={topic.category}
-              createdAt={topic.created_at}
-            />
-          </div>
+          <AnimatedTopicItem key={topic.id} topic={topic} index={index} />
         ))}
       </div>
     </div>
