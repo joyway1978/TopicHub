@@ -14,7 +14,7 @@ class XiaohongshuSpider(BaseSpider):
     display_name = "小红书"
     requires_login = True
     login_url = "https://www.xiaohongshu.com"
-    login_check_selector = "[data-testid='search-input'], .search-input"
+    login_check_selector = ".avatar-item, .user-avatar, [data-testid='user-avatar'], .user-info"
     default_url = "https://www.xiaohongshu.com/explore"
 
     async def extract(self, page: Page) -> List[Dict[str, Any]]:
