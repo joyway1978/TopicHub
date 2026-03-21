@@ -7,47 +7,78 @@ from pathlib import Path
 
 
 class TestCLI:
-    """CLI integration tests"""
+    """CLI integration tests for new Click-based CLI"""
 
     def test_help(self):
-        """测试帮助信息"""
+        """Test help information"""
         result = subprocess.run(
             [sys.executable, 'topic_hub.py', '--help'],
             capture_output=True,
             text=True
         )
         assert result.returncode == 0
-        assert '多平台热搜聚合器' in result.stdout
+        assert 'Topic Hub' in result.stdout
 
     def test_list_platforms(self):
-        """测试列出平台"""
+        """Test listing platforms"""
         result = subprocess.run(
-            [sys.executable, 'topic_hub.py', '--list'],
+            [sys.executable, 'topic_hub.py', 'list'],
             capture_output=True,
             text=True
         )
         assert result.returncode == 0
-        assert 'weibo' in result.stdout
-        assert 'xiaohongshu' in result.stdout
+        assert 'weibo' in result.stdout.lower() or '微博' in result.stdout
+        assert 'xiaohongshu' in result.stdout.lower() or '小红书' in result.stdout
 
-    def test_no_platforms(self):
-        """测试无平台参数时的错误"""
+    def test_fetch_no_platforms(self):
+        """Test fetch without platforms shows error"""
         result = subprocess.run(
-            [sys.executable, 'topic_hub.py'],
+            [sys.executable, 'topic_hub.py', 'fetch'],
+            capture_output=True,
+            text=True
+        )
+        # Click shows usage error when required argument is missing
+        assert result.returncode != 0
+        output = result.stderr + result.stdout
+        assert 'Missing argument' in output or 'Usage:' in output
+
+    def test_fetch_unknown_platform(self):
+        """Test fetch with unknown platform"""
+        result = subprocess.run(
+            [sys.executable, 'topic_hub.py', 'fetch', 'unknown_platform'],
             capture_output=True,
             text=True
         )
         assert result.returncode == 1
         output = result.stderr + result.stdout
-        assert '请指定至少一个平台' in output or 'error' in output.lower()
+        assert 'Unknown platform' in output or 'unknown' in output.lower()
 
-    def test_unknown_platform(self):
-        """测试未知平台"""
+    def test_version(self):
+        """Test version flag"""
         result = subprocess.run(
-            [sys.executable, 'topic_hub.py', 'unknown_platform'],
+            [sys.executable, 'topic_hub.py', '--version'],
             capture_output=True,
             text=True
         )
-        assert result.returncode == 1
-        output = result.stderr + result.stdout
-        assert '未知平台' in output or 'Unknown platform' in output or 'error' in output.lower()
+        assert result.returncode == 0
+        assert 'topic-hub' in result.stdout.lower() or '0.2.0' in result.stdout
+
+    def test_config_help(self):
+        """Test config command help"""
+        result = subprocess.run(
+            [sys.executable, 'topic_hub.py', 'config', '--help'],
+            capture_output=True,
+            text=True
+        )
+        assert result.returncode == 0
+        assert 'Configuration' in result.stdout or 'config' in result.stdout.lower()
+
+    def test_fetch_help(self):
+        """Test fetch command help"""
+        result = subprocess.run(
+            [sys.executable, 'topic_hub.py', 'fetch', '--help'],
+            capture_output=True,
+            text=True
+        )
+        assert result.returncode == 0
+        assert 'Fetch hot topics' in result.stdout or 'PLATFORMS' in result.stdout

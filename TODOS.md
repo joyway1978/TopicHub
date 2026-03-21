@@ -2,6 +2,19 @@
 
 ## 已完成 ✅
 
+### Web Service 实现 (v0.2.0)
+- [x] 实现 FileCache 文件缓存（带跨平台文件锁）
+- [x] 实现 SQLiteQueue 异步任务队列
+- [x] 实现 BrowserPool Playwright 浏览器连接池
+- [x] 迁移模型到 SQLAlchemy ORM（Topic, Platform）
+- [x] 重构 CLI 模块（Click 框架）
+- [x] 实现 FastAPI 后端（topics, platforms, stats API）
+- [x] 实现 APScheduler 定时任务调度
+- [x] 创建 Next.js 14 前端（React Query + Tailwind CSS）
+- [x] 添加 Docker 配置（docker-compose）
+- [x] 创建 start.sh 启动脚本
+- [x] 添加 Web 服务集成测试
+
 ### 代码改进
 - [x] 将 print 诊断信息重定向到 stderr
 - [x] 使用 dataclass 定义 HotTopic 类型
@@ -35,6 +48,20 @@
 
 - [ ] 添加 CI 配置（GitHub Actions）- 需要仓库
 - [ ] 添加代码覆盖率报告 - 运行 `pytest --cov`
+
+### /plan-eng-review 2026-03-21 新增
+
+- [ ] **TODO 1: 添加 Playwright 启动失败处理**
+  - **What**: 当 Chromium 未安装时提供清晰的安装指引
+  - **Why**: 首次使用常见失败场景，当前错误是原始 Python 堆栈
+  - **Context**: 在 `core/context.py` PlaywrightContext 中捕获启动异常，转换为友好错误消息
+  - **Blocked by**: 无
+
+- [ ] **TODO 2: 添加边界情况单元测试**
+  - **What**: 为所有平台 Spider 添加空数据、缺失字段的测试用例
+  - **Why**: 提高测试覆盖率，验证鲁棒性，防止回归
+  - **Context**: 当前测试只覆盖正常路径，需添加 `test_parse_empty_data`、`test_parse_missing_fields` 等
+  - **Blocked by**: 无
 
 ## 工程审查记录
 
