@@ -12,23 +12,18 @@ class XiaohongshuSpider(BaseSpider):
 
     name = "xiaohongshu"
     display_name = "小红书"
-    requires_login = True
-    login_url = "https://www.xiaohongshu.com"
-    login_check_selector = "text=我, .user-icon, .avatar-img, .user-info"
+    requires_login = False  # 小红书探索页面不需要登录
     default_url = "https://www.xiaohongshu.com/explore"
 
     async def extract(self, page: Page) -> List[Dict[str, Any]]:
         """从小红书探索页面提取热门笔记数据"""
-        print(f"[{self.display_name}] 等待内容加载...")
         # 等待内容加载
         await page.wait_for_selector('section.note-item, .feeds-page', timeout=30000)
-        print(f"[{self.display_name}] 内容已加载")
 
         # 等待确保数据加载完成
         import asyncio
         await asyncio.sleep(2)
 
-        print(f"[{self.display_name}] 开始执行提取脚本...")
         # 提取数据
         raw_data = await page.evaluate('''() => {
             const items = document.querySelectorAll('section.note-item, .note-item');
@@ -58,7 +53,6 @@ class XiaohongshuSpider(BaseSpider):
             return result;
         }''')
 
-        print(f"[{self.display_name}] 提取脚本完成，获取 {len(raw_data)} 条数据")
         return raw_data
 
     def parse(self, raw_items: List[Dict[str, Any]]) -> List[HotTopic]:

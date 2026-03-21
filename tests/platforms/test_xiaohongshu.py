@@ -13,14 +13,14 @@ class TestXiaohongshuSpider:
         spider = XiaohongshuSpider()
         assert spider.name == "xiaohongshu"
         assert spider.display_name == "小红书"
-        assert spider.requires_login is True
+        # 小红书探索页面不需要登录
+        assert spider.requires_login is False
         assert spider.default_url == "https://www.xiaohongshu.com/explore"
 
-    def test_spider_has_auth_manager(self):
-        """需要登录的spider有auth管理器"""
+    def test_spider_no_auth_manager(self):
+        """不需要登录的spider没有auth管理器"""
         spider = XiaohongshuSpider()
-        assert spider.auth is not None
-        assert spider.auth.platform == "xiaohongshu"
+        assert spider.auth is None
 
     def test_parse_method(self):
         """测试parse方法"""
