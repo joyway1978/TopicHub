@@ -99,20 +99,35 @@ export function TopicCard({ title, rank, hotValue, platform, url, category, crea
 
         {/* Content */}
         <div className="min-w-0 overflow-hidden">
-          <h2 className="font-medium text-base leading-relaxed mb-1 truncate">
+          <h3 className="font-medium text-base leading-relaxed mb-1 truncate">
             {url ? (
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary transition-colors duration-150 block py-2 -my-2"
+                className="hover:text-primary transition-colors duration-150 flex items-center min-h-[44px] py-2 -my-2 group"
+                title={title}
               >
-                {title}
+                <span className="truncate">{title}</span>
+                <svg
+                  className="ml-2 w-4 h-4 text-foreground-muted opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                  />
+                </svg>
               </a>
             ) : (
-              title
+              <span className="flex items-center min-h-[44px] py-2 -my-2">{title}</span>
             )}
-          </h2>
+          </h3>
           <div className="flex items-center gap-3 flex-wrap">
             <span className="platform-badge">
               {platform}
