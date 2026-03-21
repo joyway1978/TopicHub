@@ -31,7 +31,7 @@ class TestWeiboSpider:
         assert topics[0].rank == 1
         assert topics[0].title == "话题1"
         assert topics[0].hot_value == "100万热度"
-        assert topics[0].id == "weibo_1"
+        assert topics[0].id == "weibo_0"
 
     def test_parse_with_invalid_rank(self):
         """测试处理无效排名"""
@@ -42,7 +42,7 @@ class TestWeiboSpider:
 
         topics = spider.parse(raw_data)
         assert len(topics) == 1
-        assert topics[0].rank == 0  # 无效排名转为0
+        assert topics[0].rank is None  # 无效排名转为None
 
     @pytest.mark.integration
     @pytest.mark.asyncio

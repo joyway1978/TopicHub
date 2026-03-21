@@ -55,14 +55,18 @@ class WeiboSpider(BaseSpider):
     def parse(self, raw_items: List[Dict[str, Any]]) -> List[HotTopic]:
         """解析为 HotTopic 列表"""
         topics = []
-        for item in raw_items:
+        for index, item in enumerate(raw_items):
+            rank_raw = item.get('rank', '')
             try:
-                rank = int(item.get('rank', 0))
+                rank = int(rank_raw)
+                # rank 为 0 表示无排名（如置顶内容）
+                if rank == 0:
+                    rank = None
             except (ValueError, TypeError):
-                rank = 0
+                rank = None
 
             topic = HotTopic(
-                id=f"weibo_{rank}",
+                id=f"weibo_{index}",
                 platform="weibo",
                 rank=rank,
                 title=item.get('title', ''),
