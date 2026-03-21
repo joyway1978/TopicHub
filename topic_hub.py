@@ -138,7 +138,7 @@ def print_topics(topics: List[HotTopic], platform_name: str, limit: Optional[int
     print('=' * 60)
 
 
-async def fetch_single_platform(platform_name: str, headless: bool = True) -> tuple:
+async def fetch_single_platform(platform_name: str, headless: bool = True, force_relogin: bool = False) -> tuple:
     """抓取单个平台
 
     Returns:
@@ -146,12 +146,34 @@ async def fetch_single_platform(platform_name: str, headless: bool = True) -> tu
     """
     try:
         spider_class = get_spider_class(platform_name)
+
+        # 检查是否需要登录
+        requires_login = getattr(spider_class, 'requires_login', False)
+
+        # 如果需要登录，检查是否有有效cookie
+        needs_visible_browser = False
+        if requires_login and not force_relogin:
+            # 临时检查cookie是否存在
+            from core.auth import AuthManager
+            auth = AuthManager(platform_name)
+            if not auth.has_cookies:
+                needs_visible_browser = True
+
+        # 如果需要登录但没有cookie，强制使用非headless模式
+        if needs_visible_browser and headless:
+            print(f"[{spider_class.display_name}] 首次使用需要登录，自动切换到浏览器模式...")
+            headless = False
+
         spider = spider_class(headless=headless)
 
-        # 如果需要登录且需要重新登录
-        if spider.requires_login and spider.auth and spider.auth.has_cookies:
-            # 检查是否需要弹出登录
-            pass
+        # 强制重新登录
+        if force_relogin and spider.requires_login and spider.auth:
+            await spider.auth.clear_cookies()
+            # 强制非headless模式以便登录
+            if headless:
+                print(f"[{spider.display_name}] 重新登录需要浏览器窗口...")
+                headless = False
+                spider = spider_class(headless=headless)
 
         topics = await spider.fetch()
         return (platform_name, topics, None)
@@ -160,10 +182,10 @@ async def fetch_single_platform(platform_name: str, headless: bool = True) -> tu
         return (platform_name, [], str(e))
 
 
-async def fetch_multiple_platforms(platform_names: List[str], headless: bool = True) -> dict:
+async def fetch_multiple_platforms(platform_names: List[str], headless: bool = True, force_relogin: bool = False) -> dict:
     """并发抓取多个平台"""
     tasks = [
-        fetch_single_platform(name, headless)
+        fetch_single_platform(name, headless, force_relogin)
         for name in platform_names
     ]
 
@@ -245,7 +267,7 @@ async def main():
     print(f'开始抓取: {", ".join(args.platforms)}')
     headless = not args.visible
 
-    results = await fetch_multiple_platforms(args.platforms, headless=headless)
+    results = await fetch_multiple_platforms(args.platforms, headless=headless, force_relogin=args.relogin)
 
     # 显示结果
     for platform_name, data in results.items():

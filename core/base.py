@@ -113,49 +113,82 @@ class BaseSpider(ABC):
             await page.close()
             return False
 
+    async def _ensure_logged_in(self, context: BrowserContext) -> bool:
+        """确保已登录，如果需要则执行登录流程
+
+        Returns:
+            bool: 是否已登录（或登录成功）
+        """
+        if not self.requires_login or not self.auth:
+            return True
+
+        # 尝试加载已有cookie
+        cookie_loaded = await self.auth.load_cookies(context)
+
+        if not cookie_loaded:
+            # 没有cookie，需要登录
+            if self.headless:
+                raise Exception(
+                    f"{self.display_name} 需要登录。"
+                    f"请使用 --visible 参数运行以弹出浏览器进行登录："
+                    f"python topic_hub.py {self.name} --visible"
+                )
+            print(f"[{self.display_name}] 需要登录，请在弹出的浏览器窗口中完成登录...")
+            return await self.login(context)
+
+        # 有cookie，验证是否有效
+        page = await context.new_page()
+        try:
+            await page.goto(self.default_url, wait_until='domcontentloaded')
+
+            if self.login_check_selector:
+                try:
+                    await page.wait_for_selector(
+                        self.login_check_selector,
+                        timeout=5000
+                    )
+                    print(f"[{self.display_name}] 使用已保存的登录状态")
+                    await page.close()
+                    return True
+                except:
+                    # cookie已过期
+                    await page.close()
+                    print(f"[{self.display_name}] 登录状态已过期，需要重新登录")
+                    if self.headless:
+                        raise Exception(
+                            f"{self.display_name} 登录状态已过期。"
+                            f"请使用 --visible 参数重新登录："
+                            f"python topic_hub.py {self.name} --visible"
+                        )
+                    return await self.login(context)
+            return True
+        except Exception as e:
+            await page.close()
+            raise e
+
     async def _fetch_once(self) -> List[HotTopic]:
         """单次抓取流程"""
         async with PlaywrightContext(
             headless=self.headless,
             timeout=self.timeout
         ) as context:
-            # 如果需要登录，确保已登录
+            # 确保已登录（如果需要）
             if self.requires_login and self.auth:
-                # 尝试加载已有cookie
-                cookie_loaded = await self.auth.load_cookies(context)
+                logged_in = await self._ensure_logged_in(context)
+                if not logged_in:
+                    raise Exception(f"{self.display_name} 登录失败")
 
-                if not cookie_loaded:
-                    # 需要重新登录，切换到非headless模式
-                    print(f"[{self.display_name}] 需要登录")
-                    # 注意：实际实现需要在调用方控制headless模式
-                    # 这里简化处理，实际可能需要在topic_hub.py中处理
-
+            # 创建页面并提取数据
             page = await context.new_page()
-
             try:
                 await page.goto(
                     self.default_url,
                     wait_until='domcontentloaded'
                 )
 
-                # 检查是否需要登录
-                if self.requires_login and self.login_check_selector:
-                    try:
-                        await page.wait_for_selector(
-                            self.login_check_selector,
-                            timeout=5000
-                        )
-                    except:
-                        # 未登录，需要处理
-                        print(f"[{self.display_name}] 登录态已过期")
-                        raise Exception("需要重新登录")
-
-                # 提取数据
                 raw_data = await self.extract(page)
                 topics = self.parse(raw_data)
-
                 return topics
-
             finally:
                 await page.close()
 
