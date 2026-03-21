@@ -7,6 +7,7 @@ import './globals.css';
 
 /**
  * Root layout with React Query provider
+ * Design System: Dark mode first, editorial data-driven aesthetic
  */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
@@ -20,10 +21,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="zh">
-      <body className="min-h-screen bg-background font-sans antialiased">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
         <QueryClientProvider client={queryClient}>
           <Header />
-          <main className="container mx-auto px-4 py-8">
+          <main className="container-custom py-8">
             {children}
           </main>
         </QueryClientProvider>

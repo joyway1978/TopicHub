@@ -7,32 +7,94 @@ interface TopicCardProps {
   platform: string;
   url?: string;
   category?: string;
+  createdAt?: string;
+}
+
+/**
+ * Get heat level based on hot value string
+ * Parses values like "125万热度", "89.5万", "1234"
+ */
+function getHeatLevel(hotValue?: string): 'high' | 'medium' | 'low' {
+  if (!hotValue) return 'low';
+
+  // Extract number from string
+  const match = hotValue.match(/(\d+\.?\d*)/);
+  if (!match) return 'low';
+
+  const num = parseFloat(match[1]);
+
+  // Check if it contains "万" (ten thousand)
+  if (hotValue.includes('万')) {
+    if (num >= 1000) return 'high';
+    if (num >= 100) return 'medium';
+    return 'low';
+  }
+
+  // Plain numbers (assume smaller scale)
+  if (num >= 1000000) return 'high';
+  if (num >= 100000) return 'medium';
+  return 'low';
+}
+
+/**
+ * Format relative time from date string
+ */
+function formatRelativeTime(dateStr?: string): string {
+  if (!dateStr) return '';
+
+  const date = new Date(dateStr);
+  const now = new Date();
+  const diffMs = now.getTime() - date.getTime();
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMs / 3600000);
+  const diffDays = Math.floor(diffMs / 86400000);
+
+  if (diffMins < 1) return '刚刚';
+  if (diffMins < 60) return `${diffMins}分钟前`;
+  if (diffHours < 24) return `${diffHours}小时前`;
+  if (diffDays < 7) return `${diffDays}天前`;
+  return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
 }
 
 /**
  * TopicCard component - displays a single topic with rank, title, and metadata
+ * Design System: Grid layout with vertical heat bar, platform badge, ranking
  */
-export function TopicCard({ title, rank, hotValue, platform, url, category }: TopicCardProps) {
-  const rankColorClass = cn(
-    "text-2xl font-bold w-8 text-center",
-    rank === 1 && "text-yellow-500",
-    rank === 2 && "text-gray-400",
-    rank === 3 && "text-amber-600",
-    rank > 3 && "text-slate-600"
-  );
+export function TopicCard({ title, rank, hotValue, platform, url, category, createdAt }: TopicCardProps) {
+  const heatLevel = getHeatLevel(hotValue);
 
   return (
-    <div className="p-4 border rounded-lg hover:shadow-md transition-shadow bg-card">
-      <div className="flex items-center gap-4">
-        <span className={rankColorClass}>{rank}</span>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-lg truncate">
+    <div className="card-hover border-b border-border last:border-b-0">
+      <div className="topic-grid py-4">
+        {/* Rank */}
+        <div
+          className={cn(
+            "rank",
+            rank <= 3 && "rank-top",
+            rank === 1 && "rank-1",
+            rank === 2 && "rank-2",
+            rank === 3 && "rank-3"
+          )}
+        >
+          {rank <= 3 ? (
+            <span className="flex items-center justify-center gap-1">
+              {rank === 1 && '🔥'}
+              {rank}
+            </span>
+          ) : (
+            rank
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="min-w-0">
+          <h3 className="font-medium text-base leading-relaxed mb-1">
             {url ? (
               <a
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-primary hover:underline"
+                className="hover:text-primary transition-colors duration-150"
               >
                 {title}
               </a>
@@ -40,17 +102,31 @@ export function TopicCard({ title, rank, hotValue, platform, url, category }: To
               title
             )}
           </h3>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-secondary">
+          <div className="flex items-center gap-3 flex-wrap">
+            <span className="platform-badge">
               {platform}
             </span>
             {category && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-accent">
+              <span className="text-tiny text-foreground-muted">
                 {category}
               </span>
             )}
-            {hotValue && <span>· {hotValue}</span>}
           </div>
+        </div>
+
+        {/* Heat Bar */}
+        <div className={cn("heat-bar", `heat-${heatLevel}`)}>
+          <div className="heat-visual" />
+          {hotValue && (
+            <span className="font-mono text-small text-foreground-secondary whitespace-nowrap">
+              {hotValue}
+            </span>
+          )}
+        </div>
+
+        {/* Time */}
+        <div className="topic-time text-tiny text-foreground-muted whitespace-nowrap">
+          {createdAt ? formatRelativeTime(createdAt) : '--'}
         </div>
       </div>
     </div>

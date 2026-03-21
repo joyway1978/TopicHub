@@ -10,6 +10,7 @@ interface PlatformCardProps {
 
 /**
  * PlatformCard component - displays platform information
+ * Design System: Surface card with hover effect, platform badge
  */
 export function PlatformCard({
   name,
@@ -22,34 +23,34 @@ export function PlatformCard({
     <div
       onClick={onClick}
       className={cn(
-        "p-6 border rounded-lg transition-all",
-        onClick && "cursor-pointer hover:shadow-md hover:border-primary",
-        !onClick && "bg-card"
+        "p-6 rounded-lg border border-border bg-surface transition-all duration-150",
+        onClick && "cursor-pointer card-hover hover:border-primary",
+        !onClick && "bg-surface"
       )}
     >
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-xl">{displayName}</h3>
-          <p className="text-sm text-muted-foreground mt-1">
-            标识: {name}
+          <h3 className="font-semibold text-h3">{displayName}</h3>
+          <p className="text-small text-foreground-secondary mt-1">
+            标识: <span className="font-mono">{name}</span>
           </p>
         </div>
         <div className="text-right">
           {requiresLogin ? (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-tiny font-medium bg-heat-medium/20 text-heat-medium border border-heat-medium/30">
               需登录
             </span>
           ) : (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-tiny font-medium bg-heat-low/20 text-heat-low border border-heat-low/30">
               公开
             </span>
           )}
         </div>
       </div>
       {topicCount !== undefined && (
-        <div className="mt-4 pt-4 border-t">
-          <p className="text-sm text-muted-foreground">
-            话题数量: <span className="font-medium text-foreground">{topicCount}</span>
+        <div className="mt-4 pt-4 border-t border-border">
+          <p className="text-small text-foreground-secondary">
+            话题数量: <span className="font-mono font-medium text-foreground">{topicCount}</span>
           </p>
         </div>
       )}
