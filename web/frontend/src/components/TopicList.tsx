@@ -31,19 +31,20 @@ function TopicSkeleton() {
  * Animated topic item with client-side only animation delay
  */
 function AnimatedTopicItem({ topic, index }: { topic: Topic; index: number }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Trigger animation after mount to avoid hydration mismatch
-    const timer = setTimeout(() => setIsVisible(true), index * 50);
-    return () => clearTimeout(timer);
-  }, [index]);
+    // Only animate on client-side after mount
+    setMounted(true);
+  }, []);
 
   return (
     <div
-      className={`transition-all duration-500 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      className={`transition-all duration-300 ${
+        mounted ? 'opacity-100 translate-y-0' : 'opacity-95'
       }`}
+      style={{ transitionDelay: mounted ? `${Math.min(index * 30, 300)}ms` : '0ms' }}
     >
       <TopicCard
         title={topic.title}
