@@ -107,3 +107,18 @@ python topic_hub.py xiaohongshu --relogin     # Force re-login
 - `requirements.txt` - Dependencies: playwright, pytest, pytest-asyncio
 - `data/cookies/` - Cookie storage (gitignored)
 - `data/topics.db` - SQLite database (gitignored)
+
+## Development Rules
+
+1. **Always work on a feature branch, never directly on main**
+   - Create a new branch: `git checkout -b feature/description`
+   - Make changes and ensure all tests pass
+   - Push branch and create PR: `gh pr create --title "..." --body "..."`
+   - Merge via PR to main branch after review
+   - Never commit directly to main branch
+
+2. **All changes must include corresponding test updates**
+   - When modifying code, update both unit tests and integration tests as needed
+   - All unit tests must pass: `python -m pytest tests/ -v -m "not integration"`
+   - Integration tests should also pass where applicable
+   - No code changes without corresponding test coverage
